@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de Cargas Eléctricas — Costa Rica</title>
+<style>
+  /* ── Apple-inspired design system ── */
+  :root {
+    --primary: #0a7c55;
+    --primary-dark: #075e40;
+    --primary-light: #e4f5ee;
+    --success: #1a7a3c;
+    --success-light: #eaf6ef;
+    --warning: #b45309;
+    --warning-light: #fef3e2;
+    --danger: #c0392b;
+    --gray-50: #f5f5f7;
+    --gray-100: #ebebed;
+    --gray-200: #d2d2d7;
+    --gray-300: #b8b8c0;
+    --gray-500: #86868b;
+    --gray-700: #424245;
+    --gray-900: #1d1d1f;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 20px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-hover: 0 12px 40px rgba(0,0,0,0.13), 0 3px 10px rgba(0,0,0,0.07);
+    --font: system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font);
+    background: var(--gray-50);
+    color: var(--gray-900);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ── Header ── */
+  header {
+    background: rgba(245,245,247,0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header .container {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 52px;
+  }
+
+  header h1 {
+    font-size: 15px;
+    margin: 0;
+    font-weight: 600;
+    color: var(--gray-900);
+    letter-spacing: -0.01em;
+  }
+
+  header .sub {
+    font-size: 11px;
+    color: var(--gray-500);
+    letter-spacing: 0.01em;
+    margin-top: 1px;
+  }
+
+  /* ── Layout ── */
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  h2 { font-size: 22px; margin: 0 0 8px; font-weight: 700; letter-spacing: -0.02em; }
+  h3 { font-size: 17px; margin: 24px 0 8px; font-weight: 600; letter-spacing: -0.01em; }
+  p { margin: 0 0 12px; }
+
+  /* ── Landing ── */
+  .landing-hero {
+    text-align: center;
+    margin-bottom: 52px;
+    padding-top: 8px;
+  }
+  .landing-hero h2 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: var(--gray-900);
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .landing-hero p {
+    color: var(--gray-500);
+    font-size: 17px;
+    line-height: 1.5;
+    max-width: 480px;
+    margin: 0 auto;
+    font-weight: 400;
+  }
+
+  .calc-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .calc-card {
+    background: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 28px 24px 26px;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s ease;
+    text-align: left;
+    box-shadow: var(--shadow);
+  }
+  .calc-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+  .calc-card:active { transform: translateY(-1px); }
+  .calc-card .icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 13px;
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    font-size: 26px;
+  }
+  .calc-card h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .calc-card p { margin: 0; color: var(--gray-500); font-size: 13.5px; line-height: 1.45; }
+
+  .calc-card.profile-card .icon {
+    background: var(--gray-100);
+  }
+  .profile-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: var(--gray-700);
+    background: white;
+    padding: 7px 14px;
+    border-radius: 980px;
+    margin-top: 12px;
+    box-shadow: var(--shadow);
+  }
+  .profile-status .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    flex-shrink: 0;
+  }
+  .logo-preview, .signature-preview {
+    margin-top: 10px;
+    padding: 14px;
+    border: 1.5px dashed var(--gray-200);
+    border-radius: var(--radius-sm);
+    background: var(--gray-50);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-preview img, .signature-preview img {
+    max-height: 60px;
+    max-width: 180px;
+    border-radius: 6px;
+    background: white;
+    padding: 4px;
+  }
+  .logo-preview .meta, .signature-preview .meta {
+    font-size: 13px;
+    color: var(--gray-500);
+    flex: 1;
+  }
+  .logo-preview .btn-remove, .signature-preview .btn-remove {
+    background: white;
+    border: 1px solid var(--gray-200);
+    color: var(--gray-700);
+    padding: 5px 12px;
+    border-radius: 980px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+  .logo-preview .btn-remove:hover, .signature-preview .btn-remove:hover {
+    background: var(--gray-100);
+  }
+  .file-input {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--gray-500);
+  }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: rgba(29,29,31,0.94);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: white;
+    padding: 11px 20px;
+    border-radius: 980px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    font-size: 13.5px;
+    font-weight: 500;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── Form shell ── */
+  .form-shell {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .progress {
+    background: white;
+    padding: 20px 28px 16px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .progress-bar {
+    height: 3px;
+    background: var(--gray-100);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    transition: width 0.4s cubic-bezier(.4,0,.2,1);
+    border-radius: 3px;
+  }
+  .progress-text {
+    font-size: 12.5px;
+    color: var(--gray-500);
+    display: flex;
+    justify-content: space-between;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .form-body { padding: 32px 28px 28px; }
+  .form-body h2 {
+    margin-bottom: 4px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .form-body .step-desc {
+    color: var(--gray-500);
+    margin-bottom: 28px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ── Fields ── */
+  .field { margin-bottom: 22px; }
+  .field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 13.5px;
+    color: var(--gray-900);
+    letter-spacing: -0.005em;
+  }
+  .field .required { color: var(--danger); margin-left: 2px; }
+  .field .helper {
+    color: var(--gray-500);
+    font-size: 12.5px;
+    margin-bottom: 7px;
+    line-height: 1.45;
+  }
+  .field .tooltip-trigger {
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gray-200);
+    color: var(--gray-700);
+    font-size: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 5px;
+    cursor: help;
+    position: relative;
+    font-weight: 700;
+    vertical-align: middle;
+  }
+  .field .tooltip-trigger:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gray-900);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    white-space: normal;
+    width: 210px;
+    z-index: 10;
+    font-weight: 400;
+    line-height: 1.45;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  }
+  .input-row { display: flex; align-items: stretch; }
+  .field input[type="number"],
+  .field input[type="text"],
+  .field input[type="email"],
+  .field select {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-family: var(--font);
+    background: var(--gray-50);
+    color: var(--gray-900);
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .field input[type="number"]:focus,
+  .field input[type="text"]:focus,
+  .field input[type="email"]:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(10,124,85,0.12);
+  }
+  .field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2386868b' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+  .field .input-suffix {
+    background: var(--gray-100);
+    border: 1.5px solid var(--gray-200);
+    border-left: none;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 11px 14px;
+    color: var(--gray-500);
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+  }
+  .field input[type="number"].with-suffix {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  }
+  .field-warn {
+    color: var(--warning);
+    background: var(--warning-light);
+    padding: 9px 13px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    margin-top: 7px;
+    font-weight: 500;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 540px) {
+    .field-row { grid-template-columns: 1fr; }
+  }
+
+  /* ── Form footer ── */
+  .form-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 28px;
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-100);
+  }
+
+  /* ── Buttons ── */
+  button {
+    font-family: var(--font);
+    font-size: 14.5px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 980px;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.18s cubic-bezier(.4,0,.2,1);
+    letter-spacing: -0.005em;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+    box-shadow: 0 4px 16px rgba(10,124,85,0.28);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); box-shadow: none; }
+  .btn-secondary {
+    background: white;
+    color: var(--gray-700);
+    border-color: var(--gray-200);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .btn-secondary:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-300);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  }
+  .btn-secondary:active { transform: translateY(0); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--primary);
+    border-color: transparent;
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+  .btn-ghost:hover { background: var(--primary-light); }
+
+  /* ── Results summary ── */
+  .results-summary {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 44px 32px 40px;
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .results-summary::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), #34c98a);
+  }
+  .results-summary .verdict {
+    font-size: 11px;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .results-summary .headline {
+    font-size: 34px;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin: 0 0 10px;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+  @media (max-width: 540px) {
+    .results-summary .headline { font-size: 24px; }
+  }
+  .results-summary .subhead {
+    color: var(--gray-500);
+    font-size: 15.5px;
+  }
+
+  /* ── Metric cards ── */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .metric-card {
+    background: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 20px 18px;
+    box-shadow: var(--shadow);
+  }
+  .metric-card .metric-label {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 6px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+  }
+  .metric-card .metric-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gray-900);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .metric-card .metric-sub {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-top: 5px;
+    font-weight: 400;
+  }
+
+  /* ── Breakdown accordion ── */
+  .breakdown {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .breakdown-toggle {
+    width: 100%;
+    background: white;
+    color: var(--gray-900);
+    text-align: left;
+    padding: 18px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: -0.01em;
+    transition: background 0.15s;
+  }
+  .breakdown-toggle:hover { background: var(--gray-50); }
+  .breakdown-toggle .chev {
+    transition: transform 0.25s cubic-bezier(.4,0,.2,1);
+    color: var(--gray-500);
+    font-size: 12px;
+  }
+  .breakdown.open .breakdown-toggle .chev { transform: rotate(180deg); }
+  .breakdown-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--gray-100);
+  }
+  .breakdown.open .breakdown-body { display: block; }
+
+  .breakdown-section { margin-top: 22px; }
+  .breakdown-section h4 {
+    margin: 0 0 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--gray-500);
+    font-weight: 700;
+  }
+  .breakdown-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .breakdown-table td {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .breakdown-table td:first-child { color: var(--gray-700); }
+  .breakdown-table td:last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--gray-900);
+  }
+  .breakdown-table tr.subtotal td {
+    font-weight: 700;
+    border-top: 1.5px solid var(--gray-200);
+    border-bottom: none;
+    padding-top: 11px;
+    color: var(--gray-900);
+  }
+  .breakdown-table tr.total td {
+    font-weight: 700;
+    font-size: 14px;
+    background: var(--primary-light);
+    border: none;
+    color: var(--primary-dark);
+  }
+  .breakdown-table tr.total td:first-child { padding-left: 10px; border-radius: 8px 0 0 8px; }
+  .breakdown-table tr.total td:last-child { padding-right: 10px; border-radius: 0 8px 8px 0; }
+  .breakdown-table .detail {
+    color: var(--gray-500);
+    font-size: 12px;
+    font-weight: 400;
+  }
+
+  /* ── Actions bar ── */
+  .actions-bar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  /* ── Method compare ── */
+  .method-compare {
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 20px 24px;
+    margin-bottom: 12px;
+  }
+  .method-compare h4 {
+    margin: 0 0 14px;
+    font-size: 11px;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    font-weight: 700;
+  }
+  .method-compare table { width: 100%; }
+  .method-compare td { padding: 7px 0; font-size: 13.5px; }
+  .method-compare td:nth-child(2),
+  .method-compare td:nth-child(3) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .method-compare .winner {
+    background: var(--success-light);
+    font-weight: 700;
+    color: var(--success);
+  }
+  .method-compare .winner td:first-child { padding-left: 8px; border-radius: 6px 0 0 6px; }
+  .method-compare .winner td:last-child { padding-right: 8px; border-radius: 0 6px 6px 0; }
+
+  /* ── Info banner ── */
+  .info-banner {
+    background: var(--primary-light);
+    border-left: 3px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 13.5px;
+    color: var(--gray-700);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  /* ── Dynamic lists ── */
+  .dynamic-list-item {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .dynamic-list-item input { flex: 1; }
+  .dynamic-list-item button {
+    background: var(--gray-100);
+    border: 1.5px solid var(--gray-200);
+    color: var(--gray-500);
+    font-size: 16px;
+    padding: 8px 13px;
+    border-radius: 980px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .dynamic-list-item button:hover {
+    background: var(--gray-200);
+    color: var(--gray-700);
+    transform: none;
+    box-shadow: none;
+  }
+  .add-row-btn {
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px dashed var(--primary);
+    border-radius: var(--radius-sm);
+    width: 100%;
+    margin-top: 4px;
+    font-weight: 600;
+    opacity: 0.85;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .add-row-btn:hover {
+    background: var(--primary-light);
+    opacity: 1;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  /* ── Print ── */
+  @media print {
+    header, .actions-bar, .breakdown-toggle .chev { display: none; }
+    body { background: white; }
+    .breakdown { box-shadow: none; border: 1px solid var(--gray-200); }
+    .breakdown-body { display: block !important; }
+    .breakdown-toggle { cursor: default; }
+    main { padding: 0; max-width: 100%; }
+    .results-summary::before { display: none; }
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 640px) {
+    main { padding: 28px 16px 60px; }
+    .landing-hero h2 { font-size: 30px; }
+    .landing-hero p { font-size: 15px; }
+    .form-body { padding: 24px 20px 20px; }
+    .form-footer { padding: 16px 20px; }
+    .progress { padding: 16px 20px 14px; }
+    .results-summary { padding: 32px 20px 28px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div>
+        <h1>Calculadora de Cargas Eléctricas</h1>
+        <div class="sub">Costa Rica · NEC 2020 · RTCR 458:2011</div>
+      </div>
+      <button id="home-btn" class="btn-ghost" style="display:none">Inicio</button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.10/vfs_fonts.js"></script>
+<script>
+/* ============================================================
+   ELECTRICAL LOAD CALCULATOR — COSTA RICA
+   Logic from project xlsx (Residencial / Comercial / Industrial)
+   ============================================================ */
+
+/* ---------- COMPANY PROFILE (Perfil de empresa) ---------- */
+const PROFILE_KEY = 'calc_profile_v1';
+const MAX_FILE_KB = 500;
+const EMPTY_PROFILE = {
+  nombreComercial: '',
+  telefono: '',
+  email: '',
+  direccion: '',
+  profesional: '',
+  cfia: '',
+  logo: null,        // data URL or null
+  firma: null,       // data URL or null
+};
+
+function loadProfile() {
+  try {
+    const raw = localStorage.getItem(PROFILE_KEY);
+    if (!raw) return { ...EMPTY_PROFILE };
+    return { ...EMPTY_PROFILE, ...JSON.parse(raw) };
+  } catch (e) {
+    return { ...EMPTY_PROFILE };
+  }
+}
+function saveProfile(p) {
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(p));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function profileIsSet(p) {
+  return !!(p && (p.nombreComercial || '').trim());
+}
+
+const state = {
+  view: 'landing',
+  calc: null,
+  step: 0,
+  inputs: {},
+  results: null,
+  profile: loadProfile(),
+  profileDraft: null,  // working copy while editing
+};
+
+function goProfile() {
+  state.view = 'profile';
+  state.profileDraft = { ...state.profile };
+  homeBtn.style.display = 'inline-block';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function showToast(msg, ms = 2200) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('show'), ms);
+}
+
+const app = document.getElementById('app');
+const homeBtn = document.getElementById('home-btn');
+homeBtn.addEventListener('click', () => { goLanding(); });
+
+function goLanding() {
+  state.view = 'landing';
+  state.calc = null;
+  state.step = 0;
+  state.inputs = {};
+  state.results = null;
+  state.profileDraft = null;
+  state.profile = loadProfile();
+  homeBtn.style.display = 'none';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function startCalc(calc) {
+  state.view = 'form';
+  state.calc = calc;
+  state.step = 0;
+  state.inputs = defaultInputs(calc);
+  state.results = null;
+  homeBtn.style.display = 'inline-block';
+  render();
+  window.scrollTo(0, 0);
+}
+
+function defaultInputs(calc) {
+  const defaults = {};
+  CALCS[calc].steps.forEach(step => {
+    step.fields.forEach(f => {
+      if (f.type === 'dynamic') {
+        defaults[f.id] = (f.default || []).slice();
+      } else {
+        defaults[f.id] = f.default !== undefined ? f.default : 0;
+      }
+    });
+  });
+  return defaults;
+}
+
+function nextStep() {
+  const c = CALCS[state.calc];
+  if (state.step < c.steps.length - 1) {
+    state.step++;
+    render();
+    window.scrollTo(0, 0);
+  } else {
+    // Calculate
+    state.results = c.compute(state.inputs);
+    state.view = 'results';
+    render();
+    window.scrollTo(0, 0);
+  }
+}
+
+function prevStep() {
+  if (state.view === 'results') {
+    state.view = 'form';
+    state.step = CALCS[state.calc].steps.length - 1;
+    render();
+    window.scrollTo(0, 0);
+  } else if (state.step > 0) {
+    state.step--;
+    render();
+    window.scrollTo(0, 0);
+  } else {
+    goLanding();
+  }
+}
+
+/* ---------- FORMAT HELPERS ---------- */
+function fmtVA(v) {
+  if (v === null || v === undefined || isNaN(v)) return '—';
+  return Math.round(v).toLocaleString('es-CR') + ' VA';
+}
+function fmtA(v) {
+  if (v === null || v === undefined || isNaN(v)) return '—';
+  return v.toFixed(1) + ' A';
+}
+function fmtN(v) {
+  if (v === null || v === undefined || isNaN(v)) return '—';
+  return Math.round(v).toLocaleString('es-CR');
+}
+
+function breakerSize(amps) {
+  const levels = [100, 125, 150, 175, 200, 225, 400, 600, 800, 1000, 1200, 1600, 2000];
+  for (const lvl of levels) if (amps <= lvl) return lvl;
+  return null;
+}
+
+/* ============================================================
+   NEC REFERENCES (Phase 0 audit — for PDF citations)
+   ============================================================ */
+const NEC_REFS = {
+  residential: {
+    lighting:     { art: '220.12',          label: 'NEC 220.12' },
+    sa:           { art: '220.52(A)',       label: 'NEC 220.52(A)' },
+    laundry:      { art: '220.52(B)',       label: 'NEC 220.52(B)' },
+    demandFactor: { art: 'Tabla 220.42',    label: 'NEC Tabla 220.42' },
+    heater:       { art: '220.53',          label: 'NEC 220.53 / mod. CR (MAX 4,500)' },
+    fixed:        { art: '220.53',          label: 'NEC 220.53 (75% si ≥4)' },
+    dryer:        { art: '220.54',          label: 'NEC 220.54' },
+    range:        { art: 'Tabla 220.55',    label: 'NEC Tabla 220.55 Col. C' },
+    hvac:         { art: '220.60',          label: 'NEC 220.60 (no coincidente)' },
+    motors:       { art: '220.50 / 430.24', label: 'NEC 220.50 / 430.24' },
+    optMethod:    { art: '220.82(B)',       label: 'NEC 220.82(B)' },
+    optHvac:      { art: '220.82(C)',       label: 'NEC 220.82(C) — 100%' },
+    neutralBase:  { art: '220.61',          label: 'NEC 220.61' },
+    neutralRange: { art: '220.61(B)(1)',    label: 'NEC 220.61(B)(1) × 70%' },
+    neutral200A:  { art: '220.61(B)(2)',    label: 'NEC 220.61(B)(2)' }
+  },
+  commercial: {
+    lighting:     { art: 'Tabla 220.12',    label: 'NEC Tabla 220.12' },
+    lightAllOthers: { art: 'Tabla 220.42',  label: 'NEC Tabla 220.42 — All others 100%' },
+    lightWarehouse: { art: 'Tabla 220.42',  label: 'NEC Tabla 220.42 — Bodega: 12,500 @100% + resto @50%' },
+    lightHospital:  { art: 'Tabla 220.42',  label: 'NEC Tabla 220.42 — Hospital: 50k @40% + resto @20%' },
+    lightHotel:     { art: 'Tabla 220.42',  label: 'NEC Tabla 220.42 — Hotel: 20k @50% + 80k @40% + resto @30%' },
+    receptacles:  { art: '220.14(I)',       label: 'NEC 220.14(I) — 180 VA/salida' },
+    recDemand:    { art: 'Tabla 220.44',    label: 'NEC Tabla 220.44' },
+    signs:        { art: '600.5(B)(2)',     label: 'NEC 600.5(B)(2) / 220.14(F)' },
+    fixedNonKit:  { art: '220.53',          label: 'NEC 220.53 (calentador CR 4,500)' },
+    kitchen:      { art: 'Tabla 220.56',    label: 'NEC Tabla 220.56' },
+    motors:       { art: '430.24',          label: 'NEC 430.24' },
+    hvac:         { art: '220.60',          label: 'NEC 220.60' },
+    alt220_88:    { art: '220.88',          label: 'NEC 220.88 (restaurantes)' },
+    continuous:   { art: '215.2 / 210.19',  label: 'NEC 215.2 — 125% si ≥3 h' },
+    neutral:      { art: '220.61',          label: 'NEC 220.61' }
+  },
+  industrial: {
+    motorsFeeder:    { art: '430.24',                label: 'NEC 430.24 (FLC tabla 430.247–250)' },
+    motorBranch:     { art: '430.22',                label: 'NEC 430.22 — 125% FLC' },
+    motorOCP:        { art: '430.52',                label: 'NEC 430.52 + Tabla 430.52' },
+    motorOverload:   { art: '430.32',                label: 'NEC 430.32 — nameplate' },
+    motorFeederOCP:  { art: '430.62',                label: 'NEC 430.62' },
+    acFeeder:        { art: '440.33',                label: 'NEC 440.33 — MAX(RLA, BCSC)' },
+    acUnit:          { art: '440.32',                label: 'NEC 440.32 — 125%' },
+    arcWelderFeed:   { art: '630.11(B)',             label: 'NEC 630.11(B)' },
+    arcWelderBranch: { art: '630.11(A)',             label: 'NEC 630.11(A) + Tabla' },
+    resWelderFeed:   { art: '630.31(B)',             label: 'NEC 630.31(B)' },
+    resWelderBranch: { art: '630.31(A)(2)',          label: 'NEC 630.31(A)(2) + Tabla' },
+    machinery:       { art: '670.4(A)',              label: 'NEC 670.4(A)' },
+    lighting:        { art: 'Tabla 220.12',          label: 'NEC Tabla 220.12 (22/33/39)' },
+    lightDemand:     { art: 'Tabla 220.42',          label: 'NEC Tabla 220.42 — 100%' },
+    receptacles:    { art: '220.14(I)',              label: 'NEC 220.14(I)' },
+    recDemand:      { art: 'Tabla 220.44',           label: 'NEC Tabla 220.44' },
+    heating:        { art: '424.3(B)',               label: 'NEC 424.3(B) — 100%' },
+    xfmrConductor:  { art: '450.3(B) / 215.2',       label: 'NEC 215.2 — 125% I_prim' },
+    xfmrProtection: { art: 'Tabla 450.3(B)',         label: 'NEC Tabla 450.3(B)' },
+    capacitor:      { art: '460.8(A)',               label: 'NEC 460.8(A) — 135%' },
+    capOverload:    { art: '460.9',                  label: 'NEC 460.9' },
+    neutral:        { art: '220.61',                 label: 'NEC 220.61' }
+  }
+};
+
+/* ============================================================
+   PDF EXPORT (pdfmake) — Phase 2
+   ============================================================ */
+
+function pdfHeader(profile) {
+  return function() {
+    const left = profile.logo
+      ? { image: profile.logo, fit: [110, 55], margin: [40, 25, 0, 0] }
+      : { text: profile.nombreComercial || 'Cálculo de Cargas', bold: true, fontSize: 14, color: '#111827', margin: [40, 32, 0, 0] };
+    const rightLines = [];
+    if (profile.logo && profile.nombreComercial) rightLines.push({ text: profile.nombreComercial, bold: true, fontSize: 11, color: '#111827' });
+    if (profile.profesional) rightLines.push({ text: profile.profesional + (profile.cfia ? ' · CFIA ' + profile.cfia : ''), fontSize: 9, color: '#6b7280' });
+    if (profile.telefono || profile.email) rightLines.push({ text: [profile.telefono, profile.email].filter(Boolean).join(' · '), fontSize: 9, color: '#6b7280' });
+    if (profile.direccion) rightLines.push({ text: profile.direccion, fontSize: 9, color: '#6b7280' });
+    return {
+      columns: [
+        left,
+        { stack: rightLines, alignment: 'right', margin: [0, 28, 40, 0] }
+      ]
+    };
+  };
+}
+
+function pdfFooter() {
+  return function(currentPage, pageCount) {
+    return {
+      margin: [40, 12, 40, 0],
+      columns: [
+        { text: 'NEC 2020 · RTCR 458:2011 · Decreto 36979-MEIC y reformas', fontSize: 8, color: '#9ca3af' },
+        { text: 'Página ' + currentPage + ' de ' + pageCount, fontSize: 8, color: '#9ca3af', alignment: 'right' }
+      ]
+    };
+  };
+}
+
+const PDF_STYLES = {
+  h1:           { fontSize: 18, bold: true, color: '#111827', margin: [0, 0, 0, 4] },
+  h1sub:        { fontSize: 10, color: '#6b7280', margin: [0, 0, 0, 14] },
+  h2:           { fontSize: 13, bold: true, color: '#111827', margin: [0, 16, 0, 6] },
+  h3:           { fontSize: 10, bold: true, color: '#374151', margin: [0, 10, 0, 4] },
+  metaLabel:    { fontSize: 9, color: '#6b7280' },
+  metaValue:    { fontSize: 10, bold: true, color: '#111827' },
+  summaryLabel: { fontSize: 9, color: '#6b7280', alignment: 'center' },
+  summaryBig:   { fontSize: 20, bold: true, color: '#1d4ed8', alignment: 'center' },
+  tableCell:    { fontSize: 9, color: '#111827' },
+  tableSub:     { fontSize: 9, bold: true, color: '#111827', fillColor: '#f9fafb' },
+  tableTotal:   { fontSize: 10, bold: true, color: '#1e3a8a', fillColor: '#dbeafe' },
+  citation:     { fontSize: 8, color: '#6b7280', italics: true },
+  note:         { fontSize: 9, color: '#6b7280', italics: true, margin: [0, 6, 0, 0] },
+  signLabel:    { fontSize: 9, color: '#6b7280' },
+  signName:     { fontSize: 10, bold: true, color: '#111827' }
+};
+
+/* PDF row helpers — produce table body rows [label, value, citation] */
+function pdfFmtVA(v) { return (v === null || v === undefined || isNaN(v)) ? '—' : Math.round(v).toLocaleString('es-CR') + ' VA'; }
+function pdfFmtA(v)  { return (v === null || v === undefined || isNaN(v)) ? '—' : v.toFixed(1) + ' A'; }
+function pdfRow(label, value, ref, style) {
+  const s = style || 'tableCell';
+  return [
+    { text: label, style: s },
+    { text: (typeof value === 'number' ? pdfFmtVA(value) : value), style: s, alignment: 'right' },
+    { text: ref || '', style: 'citation', alignment: 'right' }
+  ];
+}
+function pdfSubRow(label, value, ref) { return pdfRow(label, value, ref, 'tableSub'); }
+function pdfTotalRow(label, value) {
+  return [
+    { text: label, style: 'tableTotal' },
+    { text: (typeof value === 'number' ? pdfFmtVA(value) : value), style: 'tableTotal', alignment: 'right' },
+    { text: '', style: 'tableTotal' }
+  ];
+}
+function pdfTable(rows) {
+  return {
+    table: { widths: ['*', 'auto', 'auto'], headerRows: 0, body: rows },
+    layout: {
+      hLineWidth: (i, node) => 0.5,
+      vLineWidth: () => 0,
+      hLineColor: () => '#e5e7eb',
+      paddingTop: () => 5, paddingBottom: () => 5,
+      paddingLeft: () => 8, paddingRight: () => 8
+    },
+    margin: [0, 0, 0, 8]
+  };
+}
+
+function pdfProjectBlock(meta) {
+  const today = new Date().toLocaleDateString('es-CR', { year: 'numeric', month: 'long', day: 'numeric' });
+  return {
+    table: {
+      widths: ['auto', '*', 'auto', 'auto'],
+      body: [
+        [
+          { text: 'Cliente:', style: 'metaLabel' },
+          { text: meta.cliente || '—', style: 'metaValue' },
+          { text: 'Fecha:', style: 'metaLabel' },
+          { text: meta.fecha || today, style: 'metaValue' }
+        ],
+        [
+          { text: 'Ubicación:', style: 'metaLabel' },
+          { text: meta.ubicacion || '—', style: 'metaValue', colSpan: 3 }, {}, {}
+        ]
+      ]
+    },
+    layout: 'noBorders',
+    margin: [0, 0, 0, 10]
+  };
+}
+
+function pdfSummaryBlock(totalVA, current, breaker) {
+  return {
+    table: {
+      widths: ['*', '*', '*'],
+      body: [[
+        { stack: [
+          { text: 'CARGA TOTAL', style: 'summaryLabel' },
+          { text: Math.round(totalVA).toLocaleString('es-CR') + ' VA', style: 'summaryBig' }
+        ] },
+        { stack: [
+          { text: 'CORRIENTE', style: 'summaryLabel' },
+          { text: current.toFixed(1) + ' A', style: 'summaryBig' }
+        ] },
+        { stack: [
+          { text: 'SERVICIO MÍNIMO', style: 'summaryLabel' },
+          { text: (breaker ? breaker + ' A' : 'Revisar'), style: 'summaryBig' }
+        ] }
+      ]]
+    },
+    layout: {
+      fillColor: () => '#f3f4f6',
+      hLineWidth: () => 0, vLineWidth: () => 0,
+      paddingTop: () => 14, paddingBottom: () => 14
+    },
+    margin: [0, 0, 0, 14]
+  };
+}
+
+function pdfSignatureBlock(profile) {
+  const lines = [];
+  if (profile.firma) lines.push({ image: profile.firma, fit: [180, 60], margin: [0, 18, 0, 4] });
+  else lines.push({ canvas: [{ type: 'line', x1: 0, y1: 0, x2: 200, y2: 0, lineWidth: 0.5, lineColor: '#9ca3af' }], margin: [0, 50, 0, 4] });
+  lines.push({ text: profile.profesional || 'Profesional responsable', style: 'signName' });
+  if (profile.cfia) lines.push({ text: 'CFIA ' + profile.cfia, style: 'signLabel' });
+  return { stack: lines, alignment: 'left', width: 220, margin: [0, 20, 0, 0] };
+}
+
+/* ---------- RESIDENTIAL PDF CONTENT ---------- */
+function pdfContentResidential(r, profile, meta) {
+  const refs = NEC_REFS.residential;
+  const s = r.standard, o = r.optional, n = r.neutral;
+  const methodLabel = r.recommended === 'optional' ? 'Método Opcional (NEC 220.82) recomendado' : 'Método Estándar (NEC 220 Part III) recomendado';
+
+  const content = [
+    { text: 'Cálculo de Cargas — Residencial', style: 'h1' },
+    { text: 'Vivienda unifamiliar · Sistema ' + r.voltage + ' V monofásico · ' + methodLabel, style: 'h1sub' },
+    pdfProjectBlock(meta),
+    pdfSummaryBlock(r.winVA, r.winA, r.winBreaker),
+
+    { text: 'Método Estándar — NEC 220 Part III', style: 'h2' },
+    { text: 'Paso 1 — Iluminación y tomas generales', style: 'h3' },
+    pdfTable([
+      pdfRow('Iluminación general (área × 33 VA/m²)', s.lighting, refs.lighting.label),
+      pdfRow('Pequeños electrodomésticos', s.sa, refs.sa.label),
+      pdfRow('Lavandería', s.laundry, refs.laundry.label),
+      pdfSubRow('Subtotal bruto', s.grossSub, '')
+    ]),
+    { text: 'Paso 2 — Factor de demanda (Tabla 220.42)', style: 'h3' },
+    pdfTable([
+      pdfRow('Primeros 3,000 VA al 100%', s.dem1, refs.demandFactor.label),
+      pdfRow('3,001 a 120,000 VA al 35%', s.dem2, refs.demandFactor.label),
+      pdfRow('Sobre 120,000 VA al 25%', s.dem3, refs.demandFactor.label),
+      pdfSubRow('Subtotal A (con demanda)', s.subA, '')
+    ]),
+    { text: 'Paso 3 — Electrodomésticos fijos', style: 'h3' },
+    pdfTable([
+      pdfRow('Calentador (MAX 4,500 VA, placa)', s.heater, refs.heater.label),
+      pdfRow('Suma de equipos fijos', s.fixedSum, refs.fixed.label),
+      pdfRow('Cantidad contada: ' + s.fixedCount + (s.fixedCount >= 4 ? ' → aplicar 75%' : ' → aplicar 100%'), s.fixedDem, refs.fixed.label),
+      pdfSubRow('Demanda equipos fijos', s.fixedDem, '')
+    ]),
+    { text: 'Paso 4 — Cargas mayores', style: 'h3' },
+    pdfTable([
+      pdfRow('Secadora (MAX 5,000 W, placa)', s.dryer, refs.dryer.label),
+      pdfRow('Cocina (Tabla 220.55 Col. C)', s.range, refs.range.label),
+      pdfRow('Climatización (MAX A/C, calefacción)', s.hvac, refs.hvac.label),
+      pdfRow('Motores permanentes', s.motors, refs.motors.label)
+    ]),
+    pdfTable([
+      pdfTotalRow('CARGA TOTAL — Método Estándar', s.totalVA),
+      pdfTotalRow('Corriente de servicio (÷ ' + r.voltage + ' V)', pdfFmtA(s.current)),
+      pdfTotalRow('Servicio mínimo', (s.breaker ? s.breaker + ' A' : 'Revisar'))
+    ]),
+
+    { text: 'Método Opcional — NEC 220.82', style: 'h2', pageBreak: 'before' },
+    { text: 'Suma de cargas (al 100% nameplate)', style: 'h3' },
+    pdfTable([
+      pdfRow('Iluminación', o.lighting, refs.lighting.label),
+      pdfRow('Pequeños electrodomésticos', o.sa, refs.sa.label),
+      pdfRow('Lavandería', o.laundry, refs.laundry.label),
+      pdfRow('Calentador (MAX 4,500)', o.heater, refs.heater.label),
+      pdfRow('Ducha eléctrica', o.shower, refs.fixed.label),
+      pdfRow('Lavadora', o.washer, refs.fixed.label),
+      pdfRow('Microondas fijo', o.microwave, refs.fixed.label),
+      pdfRow('Otros electrodomésticos fijos', o.otherFixed, refs.fixed.label),
+      pdfRow('Secadora', o.dryer, refs.dryer.label),
+      pdfRow('Cocina', o.range, refs.range.label),
+      pdfRow('Motores permanentes', o.motors, refs.motors.label),
+      pdfSubRow('Total bruto (sin climatización)', o.grossTotal, '')
+    ]),
+    { text: 'Aplicación 220.82(B)', style: 'h3' },
+    pdfTable([
+      pdfRow('Primeros 10,000 VA al 100%', o.first10k, refs.optMethod.label),
+      pdfRow('Resto al 40%', o.rest40, refs.optMethod.label),
+      pdfSubRow('Subtotal', o.subtotal, ''),
+      pdfRow('+ Climatización al 100%', o.hvac, refs.optHvac.label)
+    ]),
+    pdfTable([
+      pdfTotalRow('CARGA TOTAL — Método Opcional', o.totalVA),
+      pdfTotalRow('Corriente de servicio (÷ ' + r.voltage + ' V)', pdfFmtA(o.current)),
+      pdfTotalRow('Servicio mínimo', (o.breaker ? o.breaker + ' A' : 'Revisar'))
+    ]),
+
+    { text: 'Conductor neutro — NEC 220.61', style: 'h2', pageBreak: 'before' },
+    { text: 'El neutro solo lleva las cargas a 120 V. Cargas a 240 V puros (calentador, ducha, A/C, calefacción) no contribuyen.', style: 'note' },
+    pdfTable([
+      pdfRow('Cargas 120V con demanda (Subtotal A)', n.lighting120, refs.neutralBase.label),
+      pdfRow('Equipos fijos 120V (lav + micro + otros)', n.fixed120, refs.neutralBase.label),
+      pdfRow('Cocina al neutro × 70%', n.range70, refs.neutralRange.label),
+      pdfRow('Secadora al neutro × 70%', n.dryer70, refs.neutralRange.label),
+      pdfSubRow('Total carga al neutro', n.totalVA, ''),
+      pdfRow('Corriente neutro base', pdfFmtA(n.baseA), refs.neutral200A.label),
+      pdfTotalRow('Corriente de diseño del neutro', pdfFmtA(n.designA))
+    ]),
+
+    pdfSignatureBlock(profile)
+  ];
+  return content;
+}
+
+/* ---------- COMMERCIAL PDF CONTENT ---------- */
+function pdfContentCommercial(r, profile, meta) {
+  const refs = NEC_REFS.commercial;
+  const s = r.standard, n = r.neutral, alt = r.alt;
+  const methodLabel = r.recommended === 'alt220.88' ? 'Método 220.88 (restaurantes) recomendado' : 'Método Estándar (NEC 220 Part III) recomendado';
+  const occ = (meta && meta.occupancy) || s.occupancyLabel || '';
+
+  // Pick the right light-demand citation
+  let lightDemandRef = refs.lightAllOthers.label;
+  if (s.lightDemLabel && /Bodega/i.test(s.lightDemLabel)) lightDemandRef = refs.lightWarehouse.label;
+  else if (s.lightDemLabel && /Hospital/i.test(s.lightDemLabel)) lightDemandRef = refs.lightHospital.label;
+  else if (s.lightDemLabel && /Hotel/i.test(s.lightDemLabel)) lightDemandRef = refs.lightHotel.label;
+
+  const content = [
+    { text: 'Cálculo de Cargas — Comercial', style: 'h1' },
+    { text: 'Sistema ' + r.voltage + ' V · ' + methodLabel, style: 'h1sub' },
+    pdfProjectBlock(meta),
+    pdfSummaryBlock(r.winVA, r.winA, r.winBreaker),
+
+    { text: 'Método Estándar — NEC 220 Part III (8 pasos)', style: 'h2' },
+    { text: 'Paso 1 — Iluminación', style: 'h3' },
+    pdfTable([
+      pdfRow('Iluminación bruta (área × ' + s.vaM2 + ' VA/m²)', s.lightGross, refs.lighting.label),
+      pdfRow('Demanda iluminación (' + (s.lightDemLabel || '100%') + ')', s.lightDem, lightDemandRef),
+      pdfSubRow('Subtotal iluminación', s.lightDem, '')
+    ]),
+    { text: 'Paso 2 — Tomacorrientes (220.14I / 220.44)', style: 'h3' },
+    pdfTable([
+      pdfRow('Tomas bruto (N° × 180 VA)', s.recGross, refs.receptacles.label),
+      pdfRow('Primeros 10,000 VA al 100% + resto al 50%', s.recDem, refs.recDemand.label),
+      pdfSubRow('Tomas con demanda', s.recDem, '')
+    ]),
+    { text: 'Pasos 3–7 — Otras cargas', style: 'h3' },
+    pdfTable([
+      pdfRow('Rótulos eléctricos (1,200 VA c/u)', s.signs, refs.signs.label),
+      pdfRow('Equipos fijos no-cocina (' + (s.fixedFactor === 0.75 ? '75% por ≥4' : '100%') + ')', s.fixedEq, refs.fixedNonKit.label),
+      pdfRow('Calentador comercial (MAX 4,500)', s.heater, refs.fixedNonKit.label),
+      pdfRow('Cocina comercial (factor ' + (s.kitchenFactor*100).toFixed(0) + '%)', s.kitchen, refs.kitchen.label),
+      pdfRow('Motores (125% mayor + Σ resto)', s.motors, refs.motors.label),
+      pdfRow('Climatización (MAX A/C, calefacción)', s.hvac, refs.hvac.label)
+    ]),
+    pdfTable([
+      pdfTotalRow('CARGA TOTAL — Método Estándar', s.totalVA),
+      pdfTotalRow('Corriente de servicio', pdfFmtA(s.current)),
+      pdfTotalRow('Servicio mínimo', (s.breaker ? s.breaker + ' A' : 'Revisar'))
+    ]),
+    { text: 'Cargas continuas (≥ 3 h) — el conductor debe dimensionarse al 125%. ' + refs.continuous.label + '. No afecta el VA total calculado.', style: 'note' }
+  ];
+
+  if (alt) {
+    content.push({ text: 'Método 220.88 — alternativa para restaurantes nuevos', style: 'h2', pageBreak: 'before' });
+    content.push(pdfTable([
+      pdfRow('Carga bruta total (100% nameplate)', alt.grossAll, refs.alt220_88.label),
+      pdfRow('Factor Tabla 220.88 (' + (alt.factor === 0.8 ? '0.80 ≤ 200 kVA' : '0.70 > 200 kVA') + ')', '× ' + alt.factor, refs.alt220_88.label),
+      pdfSubRow('Carga aplicada 220.88', alt.altLoad, ''),
+      pdfTotalRow('CARGA TOTAL — 220.88', alt.altLoad),
+      pdfTotalRow('Corriente de servicio', pdfFmtA(alt.current)),
+      pdfTotalRow('Servicio mínimo', (alt.breaker ? alt.breaker + ' A' : 'Revisar'))
+    ]));
+  }
+
+  content.push({ text: 'Conductor neutro — NEC 220.61', style: 'h2' });
+  content.push({ text: 'Cargas a 240 V puros (cocina, A/C, calefacción) no contribuyen al neutro.', style: 'note' });
+  content.push(pdfTable([
+    pdfRow('Iluminación con demanda (120V)', n.light, refs.neutral.label),
+    pdfRow('Tomacorrientes con demanda (120V)', n.rec, refs.neutral.label),
+    pdfRow('Rótulos (120V)', n.signs, refs.neutral.label),
+    pdfRow('Cocina al neutro × 70%', n.kitchen70, refs.neutral.label),
+    pdfSubRow('Total carga al neutro', n.totalVA, ''),
+    pdfRow('Corriente neutro base', pdfFmtA(n.baseA), refs.neutral.label),
+    pdfTotalRow('Corriente de diseño del neutro', pdfFmtA(n.designA))
+  ]));
+
+  content.push(pdfSignatureBlock(profile));
+  return content;
+}
+
+/* ---------- INDUSTRIAL PDF CONTENT ---------- */
+function pdfContentIndustrial(r, profile, meta) {
+  const refs = NEC_REFS.industrial;
+  const sysLabel = r.voltage === 480 ? 'Trifásico 480Y/277 V' : (r.voltage === 208 ? 'Trifásico 208Y/120 V' : 'Monofásico 120/240 V');
+  const lightingObj = r.lighting || {};
+  const xfmrObj = r.transformers || {};
+
+  const content = [
+    { text: 'Cálculo de Cargas — Industrial', style: 'h1' },
+    { text: 'Planta industrial · ' + sysLabel, style: 'h1sub' },
+    pdfProjectBlock(meta),
+    pdfSummaryBlock(r.totalKVA ? r.totalKVA * 1000 : (r.totalA * (r.Veff || r.voltage)), r.totalA, r.breaker || breakerSize(r.totalA)),
+
+    { text: 'Resumen por grupo de carga', style: 'h2' },
+    pdfTable([
+      pdfRow('Motores (mayor × 125% + Σ resto)', pdfFmtA(r.motors.total), refs.motorsFeeder.label),
+      pdfRow('A/C y refrigeración (mayor × 125% + Σ resto)', pdfFmtA(r.ac.total), refs.acFeeder.label),
+      pdfRow('Soldadores — arco (' + refs.arcWelderFeed.art + ')', pdfFmtA(r.welders.arcTotal), refs.arcWelderFeed.label),
+      pdfRow('Soldadores — resistencia (' + refs.resWelderFeed.art + ')', pdfFmtA(r.welders.resTotal), refs.resWelderFeed.label),
+      pdfRow('Maquinaria industrial', pdfFmtA(r.machinery.total), refs.machinery.label),
+      pdfRow('Transformadores + capacitores', pdfFmtA((r.transformers && r.transformers.total) || 0), refs.xfmrConductor.label),
+      pdfRow('Iluminación + tomas + calefacción (en VA / V)', pdfFmtA(lightingObj.lightSubA || 0), refs.lighting.label),
+      pdfTotalRow('CORRIENTE TOTAL', pdfFmtA(r.totalA)),
+      pdfTotalRow('Carga aproximada (kVA)', (r.totalKVA || 0).toFixed(2) + ' kVA'),
+      pdfTotalRow('Servicio mínimo', (r.breaker || breakerSize(r.totalA)) ? (r.breaker || breakerSize(r.totalA)) + ' A' : 'Revisar')
+    ]),
+
+    { text: 'Detalle por grupo', style: 'h2' },
+    { text: 'Motores (NEC Art. 430)', style: 'h3' },
+    pdfTable([
+      pdfRow('Cantidad de motores', (r.motors.values || []).length, refs.motorsFeeder.label),
+      pdfRow('FLC mayor (× 125%)', pdfFmtA((r.motors.max || 0) * 1.25), refs.motorBranch.label),
+      pdfRow('Σ FLC resto (× 100%)', pdfFmtA(Math.max((r.motors.total || 0) - (r.motors.max || 0) * 1.25, 0)), refs.motorsFeeder.label),
+      pdfSubRow('Total motores (alimentador)', pdfFmtA(r.motors.total), '')
+    ]),
+    { text: 'A/C y refrigeración (NEC Art. 440)', style: 'h3' },
+    pdfTable([
+      pdfRow('Unidades', (r.ac.values || []).length, refs.acUnit.label),
+      pdfRow('MAX(RLA,BCSC) mayor × 125%', pdfFmtA((r.ac.max || 0) * 1.25), refs.acUnit.label),
+      pdfSubRow('Total A/C (alimentador)', pdfFmtA(r.ac.total), '')
+    ]),
+    { text: 'Soldadores (NEC Art. 630)', style: 'h3' },
+    pdfTable([
+      pdfRow('Arco — total (con factor ciclo + 100/85/70/60% por orden)', pdfFmtA(r.welders.arcTotal), refs.arcWelderFeed.label),
+      pdfRow('Resistencia — total (mayor 100% + resto 60%)', pdfFmtA(r.welders.resTotal), refs.resWelderFeed.label),
+      pdfSubRow('Total soldadores', pdfFmtA(r.welders.total), '')
+    ]),
+    { text: 'Maquinaria, transformadores, capacitores', style: 'h3' },
+    pdfTable([
+      pdfRow('Maquinaria — mayor × 125% + Σ resto', pdfFmtA(r.machinery.total), refs.machinery.label),
+      pdfRow('Transformadores — 125% I_prim', pdfFmtA((xfmrObj.transA || 0) * 1.25), refs.xfmrConductor.label),
+      pdfRow('Capacitores — 135% I_cap', pdfFmtA((xfmrObj.capA || 0) * 1.35), refs.capacitor.label),
+      pdfSubRow('Total transformadores + capacitores', pdfFmtA(xfmrObj.total || 0), '')
+    ]),
+    { text: 'Iluminación, tomacorrientes, calefacción', style: 'h3' },
+    pdfTable([
+      pdfRow('Iluminación (área × VA/m²)', lightingObj.lighting || 0, refs.lighting.label),
+      pdfRow('Tomacorrientes (180 VA × N, demanda 220.44)', lightingObj.recDem || 0, refs.recDemand.label),
+      pdfRow('Calefacción (vs A/C — solo la mayor)', lightingObj.heatingNet || 0, refs.heating.label),
+      pdfSubRow('Subtotal en VA', lightingObj.lightSubVA || 0, ''),
+      pdfRow('Corriente equivalente (÷ V efectivo)', pdfFmtA(lightingObj.lightSubA || 0), '')
+    ]),
+    { text: 'En instalaciones 3φ sin neutro, el conductor neutro solo aplica para cargas 120V de control e iluminación. ' + refs.neutral.label + '.', style: 'note' },
+
+    pdfSignatureBlock(profile)
+  ];
+  return content;
+}
+
+/* ---------- MAIN ENTRY ---------- */
+function generatePDF(calcType, calcResult, profile, projectMeta) {
+  if (typeof pdfMake === 'undefined' || !pdfMake.createPdf) {
+    showToast('pdfmake no se cargó. Revise su conexión a internet.');
+    return;
+  }
+  const meta = projectMeta || {};
+  let content;
+  if (calcType === 'residential')      content = pdfContentResidential(calcResult, profile, meta);
+  else if (calcType === 'commercial')  content = pdfContentCommercial(calcResult, profile, meta);
+  else if (calcType === 'industrial')  content = pdfContentIndustrial(calcResult, profile, meta);
+  else { showToast('Tipo de cálculo no reconocido.'); return; }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const clienteSlug = (meta.cliente || 'Proyecto').replace(/[^a-zA-Z0-9_\-]/g, '_').slice(0, 40);
+  const filename = 'Calculo_Cargas_' + calcType + '_' + clienteSlug + '_' + today + '.pdf';
+
+  const docDefinition = {
+    pageSize: 'LETTER',
+    pageMargins: [40, 100, 40, 50],
+    header: pdfHeader(profile),
+    footer: pdfFooter(),
+    content: content,
+    styles: PDF_STYLES,
+    defaultStyle: { fontSize: 9, color: '#111827' }
+  };
+
+  try {
+    pdfMake.createPdf(docDefinition).download(filename);
+    showToast('PDF generado.');
+  } catch (e) {
+    console.error(e);
+    showToast('Error generando PDF: ' + e.message);
+  }
+}
+
+/* Wrapper called by the "Exportar PDF" button in each results screen.
+   Prompts for project metadata (cliente, ubicación) then delegates to generatePDF. */
+function exportPDF() {
+  if (!state.results || !state.calc) {
+    showToast('No hay resultados para exportar.');
+    return;
+  }
+  if (!profileIsSet(state.profile)) {
+    const go = confirm('No ha configurado un Perfil de empresa.\n\nEl PDF se generará sin logo ni datos del contratista. ¿Desea configurarlo primero? (Aceptar = ir al perfil; Cancelar = continuar sin él)');
+    if (go) { goProfile(); return; }
+  }
+  const lastMeta = state._lastMeta || {};
+  const cliente = prompt('Cliente / nombre del proyecto (opcional):', lastMeta.cliente || '');
+  if (cliente === null) return; // user cancelled
+  const ubicacion = prompt('Ubicación / dirección (opcional):', lastMeta.ubicacion || '');
+  if (ubicacion === null) return;
+  const meta = { cliente: cliente || '', ubicacion: ubicacion || '' };
+  state._lastMeta = meta;
+  generatePDF(state.calc, state.results, state.profile, meta);
+}
+
+/* ============================================================
+   RESIDENTIAL CALCULATOR
+   ============================================================ */
+const RESIDENTIAL = {
+  title: 'Residencial',
+  desc: 'Vivienda unifamiliar — sistema 120/240 V monofásico',
+  steps: [
+    {
+      title: 'Sobre la propiedad',
+      desc: 'Información básica de la vivienda.',
+      fields: [
+        { id: 'area', label: 'Área habitable', helper: 'Mida la propiedad desde afuera (perímetro de paredes externas). Incluya todas las habitaciones del interior. Excluya garajes, porches y espacios no acondicionados.', type: 'number', default: 120, unit: 'm²', required: true, tip: 'NEC 220.12 — exterior dimensions, exclude garages and unoccupied spaces.' },
+        { id: 'saCircuits', label: 'Circuitos de cocina/pequeños electrodomésticos', helper: 'Tomacorrientes dedicados en la cocina, comedor o despensa para aparatos como tostadora, licuadora, cafetera, microondas portátil. El código exige al menos 2.', type: 'number', default: 2, min: 0, required: true, tip: 'NEC 220.52(A) — mínimo 2 circuitos de 20A para pequeños electrodomésticos.' },
+        { id: 'laundryCircuits', label: 'Circuitos de lavandería', helper: 'Circuitos dedicados para la zona de lavado (lavadora, plancha). Mínimo 1.', type: 'number', default: 1, min: 0, required: true, tip: 'NEC 220.52(B) — al menos un circuito dedicado de 20A para lavandería.' },
+      ]
+    },
+    {
+      title: 'Calentamiento de agua',
+      desc: 'Cargas de calefacción de agua y ducha eléctrica.',
+      fields: [
+        { id: 'waterHeater', label: 'Tanque de agua caliente eléctrico', helper: 'Busque la potencia (VA o W) en la placa del calentador. En Costa Rica se aplica un mínimo de 4,500 VA aunque la placa diga menos. Si no tiene calentador eléctrico, deje en 0.', type: 'number', default: 4500, unit: 'VA', warnIfZero: 'La mayoría de viviendas en CR tienen calentador eléctrico. ¿Confirma que no hay?' },
+        { id: 'shower', label: 'Ducha eléctrica', helper: 'Potencia (W o VA) de la ducha eléctrica si la tiene. Típicamente entre 3,500 y 5,500 VA.', type: 'number', default: 3500, unit: 'VA' },
+      ]
+    },
+    {
+      title: 'Electrodomésticos fijos',
+      desc: 'Equipos conectados permanentemente (no enchufes).',
+      fields: [
+        { id: 'washer', label: 'Lavadora', helper: 'Solo si está conectada directamente al cableado (no por enchufe). Deje en 0 si va a un tomacorriente común.', type: 'number', default: 0, unit: 'VA' },
+        { id: 'microwave', label: 'Microondas fijo', helper: 'Solo si está empotrado y conectado al cableado. Microondas de mostrador no cuentan aquí.', type: 'number', default: 0, unit: 'VA' },
+        { id: 'otherFixed', label: 'Otros electrodomésticos fijos', helper: 'Suma de VA de cualquier otro equipo permanentemente conectado: trituradores, hornos empotrados pequeños, etc.', type: 'number', default: 0, unit: 'VA' },
+        { id: 'dryer', label: 'Secadora eléctrica', helper: 'Potencia en watts de la secadora. Si no tiene, deje en 0. El cálculo aplica un mínimo de 5,000 W por código.', type: 'number', default: 0, unit: 'W' },
+      ]
+    },
+    {
+      title: 'Cocina eléctrica',
+      desc: 'Si su cocina/horno principal funciona con electricidad.',
+      fields: [
+        { id: 'range', label: 'Cocina eléctrica', helper: 'Potencia total en kilovatios (no en VA). Una cocina residencial típica anda entre 8 y 14 kW. Deje en 0 si su cocina es de gas.', type: 'number', default: 10, unit: 'kW', warnIfOver: { val: 30, msg: '⚠ Verifique que esté en kW, no en VA. Una cocina residencial rara vez pasa de 16 kW.' } },
+      ]
+    },
+    {
+      title: 'Climatización y motores',
+      desc: 'Aire acondicionado, calefacción y motores permanentes.',
+      fields: [
+        { id: 'ac', label: 'Aire acondicionado', helper: 'Suma de VA de todas las unidades de A/C. Si tiene varias, súmelas. Si no tiene, deje en 0.', type: 'number', default: 2000, unit: 'VA' },
+        { id: 'heating', label: 'Calefacción eléctrica', helper: 'Solo si tiene calefacción eléctrica (poco común en CR). Si no, deje en 0.', type: 'number', default: 0, unit: 'VA' },
+        { id: 'motors', label: 'Motores permanentes', helper: 'Suma de bombas de agua, extractores, ventiladores fijos, etc. Si no tiene, deje en 0.', type: 'number', default: 0, unit: 'VA' },
+      ]
+    }
+  ],
+  compute(i) {
+    const V = 240;
+    // ----- STANDARD METHOD (Part III) -----
+    const lighting = i.area * 33;
+    const sa = Math.max(i.saCircuits, 2) * 1500;
+    const laundry = Math.max(i.laundryCircuits, 1) * 1500;
+    const grossSub = lighting + sa + laundry;
+    const dem1 = Math.min(grossSub, 3000);
+    const dem2 = Math.max(Math.min(grossSub - 3000, 117000), 0) * 0.35;
+    const dem3 = Math.max(grossSub - 120000, 0) * 0.25;
+    const subA = dem1 + dem2 + dem3;
+
+    const heater = Math.max(i.waterHeater, 4500);
+    const fixedCount = (i.waterHeater > 0 ? 1 : 0) + (i.shower > 0 ? 1 : 0)
+                     + (i.washer > 0 ? 1 : 0) + (i.microwave > 0 ? 1 : 0)
+                     + (i.otherFixed > 0 ? 1 : 0);
+    const fixedSum = heater + i.shower + i.washer + i.microwave + i.otherFixed;
+    const fixedDem = fixedCount >= 4 ? fixedSum * 0.75 : fixedSum;
+    const dryer = i.dryer === 0 ? 0 : Math.max(i.dryer, 5000);
+    let range;
+    if (i.range === 0) range = 0;
+    else if (i.range <= 12) range = 8000;
+    else range = 8000 * (1 + 0.05 * Math.ceil(i.range - 12));
+    const hvac = Math.max(i.ac, i.heating);
+
+    const stdVA = subA + fixedDem + dryer + range + hvac + i.motors;
+    const stdA = stdVA / V;
+    const stdBreaker = breakerSize(stdA);
+
+    // ----- OPTIONAL METHOD (Part IV / 220.82) -----
+    const grossOpt = lighting + sa + laundry + heater + i.shower + i.washer
+                   + i.microwave + i.otherFixed + dryer + range + i.motors;
+    const opt1 = Math.min(grossOpt, 10000);
+    const opt2 = Math.max(grossOpt - 10000, 0) * 0.4;
+    const optSub = opt1 + opt2;
+    const optVA = optSub + hvac;
+    const optA = optVA / V;
+    const optBreaker = breakerSize(optA);
+
+    // ----- NEUTRAL (220.61) - bug-fixed: 240V loads excluded -----
+    const n_lighting = subA;
+    const n_fixed = i.washer + i.microwave + i.otherFixed; // 120V only
+    const n_range = range * 0.7;
+    const n_dryer = dryer * 0.7;
+    const nVA = n_lighting + n_fixed + n_range + n_dryer;
+    const nBaseA = nVA / V;
+    const nReduce = Math.max(nBaseA - 200, 0) * 0.7;
+    const nDesignA = Math.min(nBaseA, 200) + nReduce;
+
+    // Compare and pick winner
+    const recommended = optVA < stdVA ? 'optional' : 'standard';
+    const winVA = recommended === 'optional' ? optVA : stdVA;
+    const winA = recommended === 'optional' ? optA : stdA;
+    const winBreaker = recommended === 'optional' ? optBreaker : stdBreaker;
+
+    return {
+      voltage: V,
+      standard: { lighting, sa, laundry, grossSub, dem1, dem2, dem3, subA,
+                  heater, fixedCount, fixedSum, fixedDem, dryer, range, hvac,
+                  motors: i.motors, totalVA: stdVA, current: stdA, breaker: stdBreaker },
+      optional: { lighting, sa, laundry, heater, shower: i.shower, washer: i.washer,
+                  microwave: i.microwave, otherFixed: i.otherFixed, dryer, range,
+                  motors: i.motors, grossTotal: grossOpt, first10k: opt1, rest40: opt2,
+                  subtotal: optSub, hvac, totalVA: optVA, current: optA, breaker: optBreaker },
+      neutral: { lighting120: n_lighting, fixed120: n_fixed, range70: n_range,
+                 dryer70: n_dryer, totalVA: nVA, baseA: nBaseA, designA: nDesignA },
+      recommended, winVA, winA, winBreaker
+    };
+  }
+};
+
+/* ============================================================
+   COMMERCIAL CALCULATOR
+   ============================================================ */
+const OCCUPANCIES = {
+  'Armerías / Auditorios': 10.8,
+  'Bancos': 37.7,
+  'Barberías / Salón de belleza': 32.3,
+  'Bodegas / Almacenes': 2.7,
+  'Clubes': 21.5,
+  'Garajes comerciales': 5.4,
+  'Hospitales (alimentadores)': 21.5,
+  'Hoteles / Moteles (alimentadores)': 21.5,
+  'Iglesias': 10.8,
+  'Industrial / Loft': 21.5,
+  'Oficinas': 37.7,
+  'Restaurantes': 21.5,
+  'Salas de corte': 21.5,
+  'Salas de logia': 16.1,
+  'Tiendas / Comercio': 32.3,
+};
+
+function lightingDemandRule(occ, gross) {
+  if (occ === 'Bodegas / Almacenes') return Math.min(gross, 12500) + Math.max(gross - 12500, 0) * 0.5;
+  if (occ === 'Hospitales (alimentadores)') return Math.min(gross, 50000) * 0.4 + Math.max(gross - 50000, 0) * 0.2;
+  if (occ === 'Hoteles / Moteles (alimentadores)') return Math.min(gross, 20000) * 0.5 + Math.max(Math.min(gross - 20000, 80000), 0) * 0.4 + Math.max(gross - 100000, 0) * 0.3;
+  return gross;
+}
+
+function lightingDemandLabel(occ) {
+  if (occ === 'Bodegas / Almacenes') return '12.5 kVA al 100% + resto al 50%';
+  if (occ === 'Hospitales (alimentadores)') return '50 kVA al 40% + resto al 20%';
+  if (occ === 'Hoteles / Moteles (alimentadores)') return '20 kVA al 50% + 80 kVA al 40% + resto al 30%';
+  return '100% (todas las demás ocupaciones)';
+}
+
+const COMMERCIAL = {
+  title: 'Comercial',
+  desc: 'Locales, oficinas, restaurantes, comercio en general',
+  steps: [
+    {
+      title: 'Sobre el local',
+      desc: 'Tipo de ocupación y características del sistema eléctrico.',
+      fields: [
+        { id: 'occupancy', label: 'Tipo de ocupación', helper: 'Categoría que mejor describe el uso del local. Determina la densidad de iluminación según la tabla 220.12 del NEC.', type: 'select', default: 'Oficinas', options: Object.keys(OCCUPANCIES), required: true },
+        { id: 'area', label: 'Área del local', helper: 'Área en metros cuadrados que ocupa el local (área interior útil).', type: 'number', default: 150, unit: 'm²', required: true },
+        { id: 'system', label: 'Sistema eléctrico', helper: 'En Costa Rica los servicios comerciales pequeños son monofásicos 120/240 V; los más grandes son trifásicos 120/208 V.', type: 'select', default: 1, options: [{value: 1, label: 'Monofásico 120/240 V'}, {value: 3, label: 'Trifásico 120/208 V'}], required: true },
+      ]
+    },
+    {
+      title: 'Iluminación y tomacorrientes',
+      desc: 'Salidas eléctricas para uso general y rótulos.',
+      fields: [
+        { id: 'recepCount', label: 'Número de tomacorrientes', helper: 'Cuántas salidas (cajas) de tomacorrientes de uso general hay en el local. Cada salida cuenta como 180 VA según el código.', type: 'number', default: 30, min: 0, required: true, tip: 'NEC 220.14(I) — 180 VA por salida; NEC 220.44 — primeros 10 kVA al 100%, resto al 50%.' },
+        { id: 'signCount', label: 'Número de rótulos eléctricos', helper: 'Anuncios o rótulos iluminados accesibles a peatones. Cada uno se cuenta como mínimo 1,200 VA.', type: 'number', default: 1, min: 0, tip: 'NEC 600.5 / 220.14(F) — mínimo 1,200 VA por rótulo en circuito dedicado.' },
+      ]
+    },
+    {
+      title: 'Equipos fijos no-cocina',
+      desc: 'Equipos conectados permanentemente, excepto cocina comercial.',
+      fields: [
+        { id: 'fixedCount', label: 'Cantidad de equipos fijos', helper: 'Solo equipos conectados directamente al cableado (no enchufes): unidades de refrigeración menores, ventiladores fijos, secamanos, etc. Si hay 4 o más, el código permite aplicar 75%.', type: 'number', default: 0, min: 0 },
+        { id: 'fixedSum', label: 'Suma de potencia de equipos fijos', helper: 'Sume la potencia (VA o W) de todos los equipos fijos no-cocina indicados arriba.', type: 'number', default: 0, unit: 'VA' },
+        { id: 'waterHeater', label: 'Calentador de agua comercial', helper: 'Si el local tiene calentador eléctrico comercial. En CR se aplica un mínimo de 4,500 VA aunque la placa diga menos.', type: 'number', default: 0, unit: 'VA' },
+      ]
+    },
+    {
+      title: 'Cocina comercial',
+      desc: 'Solo si el local es restaurante, soda o tiene cocina comercial.',
+      fields: [
+        { id: 'kitchenCount', label: 'Número de equipos de cocina comercial', helper: 'Cantidad total de equipos: cocinas, hornos, freidoras, planchas, gratinadores, etc. El código aplica factores decrecientes según la cantidad: ≤2 = 100%, 3 = 90%, 4 = 80%, 5 = 70%, ≥6 = 65%.', type: 'number', default: 0, min: 0, tip: 'NEC Tabla 220.56 — factores de demanda para cocina comercial.' },
+        { id: 'kitchenSum', label: 'Suma de potencia de cocina comercial', helper: 'Sume la potencia (VA) de todos los equipos de cocina comercial.', type: 'number', default: 0, unit: 'VA' },
+      ]
+    },
+    {
+      title: 'Motores',
+      desc: 'Motores eléctricos del local (excluya los de A/C).',
+      fields: [
+        { id: 'largestMotor', label: 'Motor más grande', helper: 'Potencia (VA) del motor individual más grande del local. El código lo cuenta al 125%.', type: 'number', default: 0, unit: 'VA', tip: 'NEC 430.24 — alimentador dimensionado al 125% del motor mayor más 100% del resto.' },
+        { id: 'otherMotors', label: 'Suma del resto de motores', helper: 'Suma de potencia de los demás motores (sin contar el mayor que ya indicó arriba).', type: 'number', default: 0, unit: 'VA' },
+      ]
+    },
+    {
+      title: 'Climatización',
+      desc: 'Aire acondicionado y calefacción.',
+      fields: [
+        { id: 'ac', label: 'Aire acondicionado total', helper: 'Suma de todas las unidades de A/C del local. Por código solo se aplica la mayor entre A/C y calefacción (no se suman).', type: 'number', default: 5400, unit: 'VA' },
+        { id: 'heating', label: 'Calefacción eléctrica total', helper: 'Solo si hay calefacción eléctrica (poco común en CR).', type: 'number', default: 0, unit: 'VA' },
+      ]
+    }
+  ],
+  compute(i) {
+    const vaM2 = OCCUPANCIES[i.occupancy];
+    const V = i.system === 3 ? 360.3 : 240;
+    // Lighting
+    const lightGross = i.area * vaM2;
+    const lightDem = lightingDemandRule(i.occupancy, lightGross);
+    // Receptacles
+    const recGross = i.recepCount * 180;
+    const recDem = Math.min(recGross, 10000) + Math.max(recGross - 10000, 0) * 0.5;
+    // Signs
+    const signs = i.signCount * 1200;
+    // Fixed equipment + water heater
+    const heater = i.waterHeater === 0 ? 0 : Math.max(i.waterHeater, 4500);
+    const fixedFactor = i.fixedCount >= 4 ? 0.75 : 1.0;
+    const fixedEq = i.fixedSum * fixedFactor;
+    const fixedTotal = fixedEq + heater;
+    // Kitchen
+    const kf = i.kitchenCount === 0 ? 0 :
+               i.kitchenCount <= 2 ? 1.0 :
+               i.kitchenCount === 3 ? 0.9 :
+               i.kitchenCount === 4 ? 0.8 :
+               i.kitchenCount === 5 ? 0.7 : 0.65;
+    const kitchen = i.kitchenSum * kf;
+    // Motors
+    const motors = i.largestMotor * 1.25 + i.otherMotors;
+    // HVAC
+    const hvac = Math.max(i.ac, i.heating);
+    // Total
+    const totalVA = lightDem + recDem + signs + fixedTotal + kitchen + motors + hvac;
+    const current = totalVA / V;
+    const breaker = breakerSize(current);
+
+    // 220.88 alternative — only for restaurants
+    let alt = null;
+    if (i.occupancy === 'Restaurantes') {
+      const grossAll = lightGross + recGross + signs + i.fixedSum + heater
+                     + i.kitchenSum + i.largestMotor + i.otherMotors + i.ac + i.heating;
+      const factor = grossAll <= 200000 ? 0.8 : 0.7;
+      const altLoad = Math.max(grossAll * factor, hvac);
+      const altCurrent = altLoad / V;
+      const altBreaker = breakerSize(altCurrent);
+      alt = { grossAll, factor, altLoad, current: altCurrent, breaker: altBreaker };
+    }
+
+    // Neutral
+    const n_light = lightDem;
+    const n_rec = recDem;
+    const n_signs = signs;
+    const n_kitchen = kitchen * 0.7;
+    const nVA = n_light + n_rec + n_signs + n_kitchen;
+    const nBaseA = nVA / V;
+    const nReduce = Math.max(nBaseA - 200, 0) * 0.7;
+    const nDesignA = Math.min(nBaseA, 200) + nReduce;
+
+    // Winner — if restaurant and 220.88 is lower, recommend it
+    let recommended = 'standard';
+    let winVA = totalVA, winA = current, winBreaker = breaker;
+    if (alt && alt.altLoad < totalVA) {
+      recommended = 'alt220.88';
+      winVA = alt.altLoad; winA = alt.current; winBreaker = alt.breaker;
+    }
+
+    return {
+      voltage: V, vaM2,
+      standard: { vaM2, lightGross, lightDem, lightDemLabel: lightingDemandLabel(i.occupancy),
+                  recGross, recDem, signs, heater, fixedFactor, fixedEq, fixedTotal,
+                  kitchen, kitchenFactor: kf, motors, hvac, totalVA, current, breaker },
+      alt,
+      neutral: { light: n_light, rec: n_rec, signs: n_signs, kitchen70: n_kitchen,
+                 totalVA: nVA, baseA: nBaseA, designA: nDesignA },
+      recommended, winVA, winA, winBreaker
+    };
+  }
+};
+
+/* ============================================================
+   INDUSTRIAL CALCULATOR
+   ============================================================ */
+const INDUSTRIAL = {
+  title: 'Industrial',
+  desc: 'Plantas industriales, talleres con motores, soldadores y maquinaria',
+  steps: [
+    {
+      title: 'Sistema y planta',
+      desc: 'Configuración del servicio eléctrico y tamaño de la planta.',
+      fields: [
+        { id: 'system', label: 'Sistema eléctrico', helper: 'En industrias pequeñas en CR es común 480Y/277V trifásico. Industrias menores pueden usar 208Y/120V trifásico o 120/240V monofásico.', type: 'select', default: 3, options: [
+          {value: 1, label: 'Monofásico 120/240 V'},
+          {value: 2, label: 'Trifásico 208Y/120 V'},
+          {value: 3, label: 'Trifásico 480Y/277 V'},
+        ], required: true },
+        { id: 'area', label: 'Área de planta', helper: 'Área total construida en metros cuadrados.', type: 'number', default: 500, unit: 'm²', required: true },
+        { id: 'vaPerM2', label: 'Densidad de iluminación', helper: 'Use 22 VA/m² para naves industriales típicas, 33 para almacenamiento, 39 para zonas de oficina dentro de la planta.', type: 'select', default: 22, options: [
+          {value: 22, label: 'Industria / planta (22 VA/m²)'},
+          {value: 33, label: 'Almacén / bodega (33 VA/m²)'},
+          {value: 39, label: 'Oficinas en planta (39 VA/m²)'},
+        ], required: true, tip: 'NEC Tabla 220.12 — densidad mínima de iluminación.' },
+      ]
+    },
+    {
+      title: 'Motores',
+      desc: 'Use el FLC (corriente a plena carga) de las tablas 430.247–430.250 del NEC, NO el valor de la placa.',
+      fields: [
+        { id: 'motors', label: 'Corrientes a plena carga (FLC) de los motores', helper: 'Agregue una entrada por motor. Si no conoce el FLC, busque la potencia (hp) en la placa y consulte la tabla 430.250 del NEC. Ejemplo a 460V: 5 hp = 7.6 A, 10 hp = 14 A, 25 hp = 34 A.', type: 'dynamic', default: [34, 14, 7.6], unit: 'A', addLabel: 'Agregar motor', itemLabel: 'Motor', tip: 'NEC 430.24 — el mayor se cuenta al 125%, los demás al 100%.' },
+      ]
+    },
+    {
+      title: 'Aire acondicionado y refrigeración',
+      desc: 'Unidades de aire acondicionado, cámaras frías, chillers.',
+      fields: [
+        { id: 'acUnits', label: 'Corriente MAX(RLA, BCSC) por unidad', helper: 'Use el mayor de RLA (Rated Load Amps) o BCSC (Branch Circuit Selection Current) que aparece en la placa de cada unidad. Si no hay equipos de A/C, deje vacío.', type: 'dynamic', default: [], unit: 'A', addLabel: 'Agregar unidad', itemLabel: 'Unidad', tip: 'NEC 440.33 — la mayor se cuenta al 125%, las demás al 100%.' },
+      ]
+    },
+    {
+      title: 'Soldadores de arco',
+      desc: 'Soldadoras de arco (no motor-generador). Especifique corriente primaria y ciclo de trabajo.',
+      fields: [
+        { id: 'arcWelders', label: 'Soldadores de arco', helper: 'Corriente primaria de cada soldadora y ciclo de trabajo (%) según la tabla 630.11(A). Si no conoce el ciclo, use 100.', type: 'dynamicPair', default: [{amps: 60, cycle: 60}], unit: 'A', addLabel: 'Agregar soldador de arco', itemLabel: 'Arco', pairLabel: 'Ciclo', pairUnit: '%', pairOptions: [100, 90, 80, 70, 60, 50, 40, 30, 20] },
+      ]
+    },
+    {
+      title: 'Soldadores de resistencia',
+      desc: 'Soldadoras de resistencia (point welders). Si no tiene, omita esta sección.',
+      fields: [
+        { id: 'resWelders', label: 'Soldadores de resistencia', helper: 'Corriente primaria y ciclo de trabajo (%) por soldador.', type: 'dynamicPair', default: [], unit: 'A', addLabel: 'Agregar soldador de resistencia', itemLabel: 'Resistencia', pairLabel: 'Ciclo', pairUnit: '%', pairOptions: [50, 40, 30, 25, 20, 15, 10, 7.5, 5] },
+      ]
+    },
+    {
+      title: 'Maquinaria industrial',
+      desc: 'Máquinas industriales (CNC, prensas, etc.) — use el MCA de la placa.',
+      fields: [
+        { id: 'machinery', label: 'MCA o FLC de máquinas', helper: 'Si la placa indica MCA (Minimum Circuit Ampacity), úselo. Si no, use el FLC total. Una entrada por máquina.', type: 'dynamic', default: [], unit: 'A', addLabel: 'Agregar máquina', itemLabel: 'Máquina', tip: 'NEC 670.4(A) — la mayor al 125%, demás al 100%.' },
+      ]
+    },
+    {
+      title: 'Otros equipos y servicios generales',
+      desc: 'Transformadores, capacitores, tomacorrientes industriales, calefacción.',
+      fields: [
+        { id: 'transformers', label: 'Transformadores (suma I primaria)', helper: 'Suma de corriente primaria nominal de todos los transformadores. Se cuenta al 125%.', type: 'number', default: 0, unit: 'A' },
+        { id: 'capacitors', label: 'Capacitores (suma I nominal)', helper: 'Suma de corriente nominal de bancos de capacitores. Se cuenta al 135%.', type: 'number', default: 0, unit: 'A' },
+        { id: 'recepCount', label: 'Número de tomacorrientes industriales', helper: 'Cada salida = 180 VA. Demanda 220.44: 10 kVA al 100%, resto al 50%.', type: 'number', default: 40, min: 0 },
+        { id: 'heating', label: 'Calefacción eléctrica resistiva total', helper: 'Suma de calefactores resistivos (no incluye A/C). Si no tiene, deje en 0.', type: 'number', default: 0, unit: 'VA' },
+      ]
+    }
+  ],
+  compute(i) {
+    const V = i.system === 3 ? 480 : (i.system === 2 ? 208 : 240);
+    const sqrt3 = Math.sqrt(3);
+    const sysFactor = (i.system === 3 || i.system === 2) ? sqrt3 : 1;
+    const Veff = V * sysFactor;
+
+    // Motors
+    const motorVals = (i.motors || []).filter(m => m > 0);
+    const motorMax = motorVals.length ? Math.max(...motorVals) : 0;
+    const motorsTotal = motorVals.length ? (motorVals.reduce((s,m)=>s+m,0) + motorMax * 0.25) : 0;
+
+    // A/C
+    const acVals = (i.acUnits || []).filter(a => a > 0);
+    const acMax = acVals.length ? Math.max(...acVals) : 0;
+    const acTotal = acVals.length ? (acVals.reduce((s,a)=>s+a,0) + acMax * 0.25) : 0;
+
+    // Welders
+    const arcFactor = {100:1, 90:0.95, 80:0.89, 70:0.84, 60:0.78, 50:0.71, 40:0.63, 30:0.55, 20:0.45};
+    const resFactor = {50:0.71, 40:0.63, 30:0.55, 25:0.5, 20:0.45, 15:0.39, 10:0.32, 7.5:0.27, 5:0.22};
+    const arcRamp = (i.arcWelders || []).filter(w => w.amps > 0)
+      .map(w => w.amps * (arcFactor[w.cycle] || 1)).sort((a,b)=>b-a);
+    let arcTotal = 0;
+    if (arcRamp.length === 1) arcTotal = arcRamp[0];
+    else if (arcRamp.length >= 2) {
+      arcTotal = arcRamp[0] + arcRamp[1]
+               + (arcRamp[2] || 0) * 0.85
+               + (arcRamp[3] || 0) * 0.7;
+      for (let k = 4; k < arcRamp.length; k++) arcTotal += arcRamp[k] * 0.6;
+    }
+    const resRamp = (i.resWelders || []).filter(w => w.amps > 0)
+      .map(w => w.amps * (resFactor[w.cycle] || 1));
+    const resMax = resRamp.length ? Math.max(...resRamp) : 0;
+    const resTotal = resRamp.length ? (resMax + (resRamp.reduce((s,r)=>s+r,0) - resMax) * 0.6) : 0;
+    const weldersTotal = arcTotal + resTotal;
+
+    // Machinery
+    const machVals = (i.machinery || []).filter(m => m > 0);
+    const machMax = machVals.length ? Math.max(...machVals) : 0;
+    const machTotal = machVals.length ? (machVals.reduce((s,m)=>s+m,0) + machMax * 0.25) : 0;
+
+    // Transformers + capacitors
+    const transTotal = i.transformers * 1.25 + i.capacitors * 1.35;
+
+    // Lighting / receptacles / heating
+    const lighting = i.area * i.vaPerM2;
+    const recGross = i.recepCount * 180;
+    const recDem = Math.min(recGross, 10000) + Math.max(recGross - 10000, 0) * 0.5;
+    const heatingVA = i.heating;
+    const acVA = acTotal * Veff;
+    const lightSubVA = lighting + recDem + (acVA >= heatingVA ? 0 : heatingVA - acVA);
+    const lightSubA = lightSubVA / Veff;
+
+    const totalA = motorsTotal + acTotal + weldersTotal + machTotal + transTotal + lightSubA;
+    const totalKVA = totalA * Veff / 1000;
+    const breaker = breakerSize(totalA);
+
+    return {
+      voltage: V, sysFactor, Veff,
+      motors: { values: motorVals, max: motorMax, total: motorsTotal },
+      ac: { values: acVals, max: acMax, total: acTotal },
+      welders: { arcRamp, resRamp, arcTotal, resTotal, total: weldersTotal },
+      machinery: { values: machVals, max: machMax, total: machTotal },
+      transformers: { trans: i.transformers, caps: i.capacitors, total: transTotal },
+      lighting: { lighting, recGross, recDem, heatingVA, acVA, lightSubVA, lightSubA },
+      totalA, totalKVA, breaker
+    };
+  }
+};
+
+const CALCS = { residential: RESIDENTIAL, commercial: COMMERCIAL, industrial: INDUSTRIAL };
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function render() {
+  if (state.view === 'landing') renderLanding();
+  else if (state.view === 'form') renderForm();
+  else if (state.view === 'results') renderResults();
+  else if (state.view === 'profile') renderProfile();
+}
+
+function renderLanding() {
+  const p = state.profile;
+  const profileSet = profileIsSet(p);
+  const profileStatusHtml = profileSet
+    ? `<div style="text-align:center; margin-top:24px">
+         <span class="profile-status"><span class="dot"></span> Perfil cargado: <strong>${escapeHtml(p.nombreComercial)}</strong></span>
+       </div>`
+    : `<div style="text-align:center; margin-top:24px; color:var(--gray-500); font-size:13px">
+         Tip: configure su perfil de empresa para que aparezca en los PDF de salida.
+       </div>`;
+
+  app.innerHTML = `
+    <div class="landing-hero">
+      <h2>Calcule la carga eléctrica de su propiedad</h2>
+      <p>Cálculo según el Código Eléctrico de Costa Rica (NEC 2020 / RTCR 458:2011).<br>
+      Seleccione el tipo de propiedad para empezar.</p>
+    </div>
+    <div class="calc-cards">
+      <div class="calc-card" data-calc="residential">
+        <div class="icon">🏠</div>
+        <h3>Residencial</h3>
+        <p>Vivienda unifamiliar. Sistema 120/240 V monofásico. Cálculo por método estándar y opcional.</p>
+      </div>
+      <div class="calc-card" data-calc="commercial">
+        <div class="icon">🏢</div>
+        <h3>Comercial</h3>
+        <p>Oficinas, tiendas, restaurantes, hoteles. Selección de ocupación con tabla 220.12.</p>
+      </div>
+      <div class="calc-card" data-calc="industrial">
+        <div class="icon">🏭</div>
+        <h3>Industrial</h3>
+        <p>Plantas con motores, soldadores, maquinaria. Sistemas monofásicos o trifásicos.</p>
+      </div>
+      <div class="calc-card profile-card" data-action="profile">
+        <div class="icon">🏷️</div>
+        <h3>Perfil de empresa</h3>
+        <p>${profileSet ? 'Editar logo, datos del contratista y profesional responsable.' : 'Configure su logo, datos del contratista y responsable para los PDF.'}</p>
+      </div>
+    </div>
+    ${profileStatusHtml}
+  `;
+  document.querySelectorAll('.calc-card').forEach(card => {
+    card.addEventListener('click', () => {
+      if (card.dataset.action === 'profile') goProfile();
+      else if (card.dataset.calc) startCalc(card.dataset.calc);
+    });
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+/* ---------- PROFILE VIEW ---------- */
+function renderProfile() {
+  const p = state.profileDraft;
+  const has = profileIsSet(state.profile);
+
+  const previewBox = (kind, dataUrl, label) => dataUrl
+    ? `<div class="${kind}-preview">
+         <img src="${dataUrl}" alt="${label}">
+         <div class="meta">${label} cargado (${Math.round(dataUrl.length / 1024)} KB aprox.)</div>
+         <button type="button" class="btn-remove" data-remove="${kind}">Quitar</button>
+       </div>`
+    : '';
+
+  app.innerHTML = `
+    <div class="form-shell">
+      <div class="progress">
+        <div class="progress-text">
+          <span>Perfil de empresa</span>
+          <span>${has ? 'Guardado' : 'Sin configurar'}</span>
+        </div>
+      </div>
+      <div class="form-body">
+        <h2>Datos para el PDF</h2>
+        <div class="step-desc">Estos datos aparecerán en cada PDF que exporte. Se guardan en este navegador — nada se sube a un servidor.</div>
+
+        <div class="field">
+          <label>Nombre comercial <span class="required">*</span></label>
+          <div class="helper">Nombre de la empresa o contratista que firma el cálculo.</div>
+          <input type="text" data-pid="nombreComercial" value="${escapeHtml(p.nombreComercial)}" placeholder="Ej. Instalaciones Eléctricas Pura Vida S.A.">
+        </div>
+
+        <div class="field">
+          <label>Teléfono</label>
+          <input type="text" data-pid="telefono" value="${escapeHtml(p.telefono)}" placeholder="+506 2222 2222">
+        </div>
+
+        <div class="field">
+          <label>Correo electrónico</label>
+          <input type="email" data-pid="email" value="${escapeHtml(p.email)}" placeholder="contacto@empresa.cr">
+        </div>
+
+        <div class="field">
+          <label>Dirección</label>
+          <input type="text" data-pid="direccion" value="${escapeHtml(p.direccion)}" placeholder="San José, Costa Rica">
+        </div>
+
+        <div class="field">
+          <label>Profesional responsable</label>
+          <div class="helper">Nombre del ingeniero que firma el cálculo.</div>
+          <input type="text" data-pid="profesional" value="${escapeHtml(p.profesional)}" placeholder="Ing. Fulano Pérez">
+        </div>
+
+        <div class="field">
+          <label>Número de registro CFIA</label>
+          <div class="helper">Carné del profesional responsable.</div>
+          <input type="text" data-pid="cfia" value="${escapeHtml(p.cfia)}" placeholder="IE-12345">
+        </div>
+
+        <div class="field">
+          <label>Logo de la empresa</label>
+          <div class="helper">PNG, JPG o SVG. Máximo ${MAX_FILE_KB} KB. Aparecerá en la cabecera del PDF.</div>
+          <input type="file" accept="image/png,image/jpeg,image/svg+xml" class="file-input" data-file="logo">
+          <div id="logo-preview-wrap">${previewBox('logo', p.logo, 'Logo')}</div>
+        </div>
+
+        <div class="field">
+          <label>Firma escaneada (opcional)</label>
+          <div class="helper">Imagen de la firma del profesional responsable para insertar en el PDF.</div>
+          <input type="file" accept="image/png,image/jpeg,image/svg+xml" class="file-input" data-file="firma">
+          <div id="firma-preview-wrap">${previewBox('signature', p.firma, 'Firma')}</div>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button class="btn-secondary" id="profile-cancel">Cancelar</button>
+        <div style="display:flex; gap:8px">
+          ${has ? '<button class="btn-secondary" id="profile-clear" style="color:var(--danger)">Borrar perfil</button>' : ''}
+          <button class="btn-primary" id="profile-save">Guardar perfil</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  bindProfileForm();
+}
+
+function bindProfileForm() {
+  // Text inputs
+  document.querySelectorAll('[data-pid]').forEach(el => {
+    el.addEventListener('input', () => {
+      state.profileDraft[el.dataset.pid] = el.value;
+    });
+  });
+
+  // File inputs
+  document.querySelectorAll('[data-file]').forEach(el => {
+    el.addEventListener('change', e => handleProfileFile(e, el.dataset.file));
+  });
+
+  // Remove buttons
+  document.querySelectorAll('[data-remove]').forEach(el => {
+    el.addEventListener('click', () => {
+      const kind = el.dataset.remove;
+      const field = kind === 'logo' ? 'logo' : 'firma';
+      state.profileDraft[field] = null;
+      renderProfile();
+    });
+  });
+
+  document.getElementById('profile-cancel').addEventListener('click', goLanding);
+  document.getElementById('profile-save').addEventListener('click', commitProfile);
+  const clearBtn = document.getElementById('profile-clear');
+  if (clearBtn) clearBtn.addEventListener('click', clearProfile);
+}
+
+function handleProfileFile(e, kind) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const kb = file.size / 1024;
+  if (kb > MAX_FILE_KB) {
+    showToast(`Archivo demasiado grande (${Math.round(kb)} KB). Máximo ${MAX_FILE_KB} KB.`);
+    e.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const field = kind === 'logo' ? 'logo' : 'firma';
+    state.profileDraft[field] = ev.target.result;
+    renderProfile();
+  };
+  reader.onerror = () => showToast('No se pudo leer el archivo.');
+  reader.readAsDataURL(file);
+}
+
+function commitProfile() {
+  const p = state.profileDraft;
+  if (!(p.nombreComercial || '').trim()) {
+    showToast('Nombre comercial es obligatorio.');
+    return;
+  }
+  if (!saveProfile(p)) {
+    showToast('No se pudo guardar — espacio de localStorage agotado.');
+    return;
+  }
+  state.profile = { ...p };
+  showToast('Perfil guardado.');
+  goLanding();
+}
+
+function clearProfile() {
+  if (!confirm('¿Borrar todos los datos del perfil de empresa? Esta acción no se puede deshacer.')) return;
+  localStorage.removeItem(PROFILE_KEY);
+  state.profile = loadProfile();
+  state.profileDraft = { ...state.profile };
+  showToast('Perfil borrado.');
+  goLanding();
+}
+
+function renderForm() {
+  const c = CALCS[state.calc];
+  const step = c.steps[state.step];
+  const pct = ((state.step + 1) / c.steps.length) * 100;
+
+  let fieldsHtml = '';
+  step.fields.forEach(f => {
+    fieldsHtml += renderField(f);
+  });
+
+  app.innerHTML = `
+    <div class="form-shell">
+      <div class="progress">
+        <div class="progress-bar"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+        <div class="progress-text">
+          <span>${c.title} — Paso ${state.step + 1} de ${c.steps.length}</span>
+          <span>${Math.round(pct)}%</span>
+        </div>
+      </div>
+      <div class="form-body">
+        <h2>${step.title}</h2>
+        <div class="step-desc">${step.desc}</div>
+        ${fieldsHtml}
+      </div>
+      <div class="form-footer">
+        <button class="btn-secondary" id="prev-btn">${state.step === 0 ? 'Cancelar' : 'Atrás'}</button>
+        <button class="btn-primary" id="next-btn">${state.step === c.steps.length - 1 ? 'Calcular' : 'Siguiente'}</button>
+      </div>
+    </div>
+  `;
+
+  // Bind inputs
+  step.fields.forEach(f => bindField(f));
+
+  document.getElementById('prev-btn').addEventListener('click', prevStep);
+  document.getElementById('next-btn').addEventListener('click', nextStep);
+}
+
+function renderField(f) {
+  const v = state.inputs[f.id];
+  const req = f.required ? '<span class="required">*</span>' : '';
+  const tip = f.tip ? `<span class="tooltip-trigger" data-tip="${f.tip}">?</span>` : '';
+
+  if (f.type === 'select') {
+    let opts = '';
+    const options = f.options || [];
+    options.forEach(opt => {
+      if (typeof opt === 'string') {
+        opts += `<option value="${opt}" ${v === opt ? 'selected' : ''}>${opt}</option>`;
+      } else {
+        opts += `<option value="${opt.value}" ${v == opt.value ? 'selected' : ''}>${opt.label}</option>`;
+      }
+    });
+    return `
+      <div class="field">
+        <label>${f.label}${req}${tip}</label>
+        <div class="helper">${f.helper}</div>
+        <div class="input-row">
+          <select data-fid="${f.id}">${opts}</select>
+        </div>
+      </div>
+    `;
+  }
+
+  if (f.type === 'dynamic') {
+    const items = (v || []).map((val, idx) => `
+      <div class="dynamic-list-item">
+        <input type="number" inputmode="decimal" step="any" data-fid="${f.id}" data-idx="${idx}" value="${val}" placeholder="${f.itemLabel} ${idx+1}">
+        <button type="button" data-remove-fid="${f.id}" data-idx="${idx}">×</button>
+      </div>
+    `).join('');
+    return `
+      <div class="field">
+        <label>${f.label}${req}${tip}</label>
+        <div class="helper">${f.helper}${f.unit ? ` Unidad: <strong>${f.unit}</strong>` : ''}</div>
+        <div data-list="${f.id}">${items}</div>
+        <button type="button" class="add-row-btn" data-add-fid="${f.id}">+ ${f.addLabel}</button>
+      </div>
+    `;
+  }
+
+  if (f.type === 'dynamicPair') {
+    const items = (v || []).map((val, idx) => {
+      let opts = (f.pairOptions || []).map(o => `<option value="${o}" ${val.cycle == o ? 'selected' : ''}>${o}${f.pairUnit || ''}</option>`).join('');
+      return `
+        <div class="dynamic-list-item">
+          <input type="number" inputmode="decimal" step="any" data-fid="${f.id}" data-idx="${idx}" data-key="amps" value="${val.amps}" placeholder="${f.itemLabel} ${idx+1} (A)" style="flex:1.3">
+          <select data-fid="${f.id}" data-idx="${idx}" data-key="cycle" style="flex:1">${opts}</select>
+          <button type="button" data-remove-fid="${f.id}" data-idx="${idx}">×</button>
+        </div>
+      `;
+    }).join('');
+    return `
+      <div class="field">
+        <label>${f.label}${req}${tip}</label>
+        <div class="helper">${f.helper}</div>
+        <div data-list="${f.id}">${items}</div>
+        <button type="button" class="add-row-btn" data-add-fid="${f.id}">+ ${f.addLabel}</button>
+      </div>
+    `;
+  }
+
+  // number
+  const suffix = f.unit ? `<div class="input-suffix">${f.unit}</div>` : '';
+  const cls = f.unit ? 'with-suffix' : '';
+  const warnZero = (v === 0 && f.warnIfZero) ? `<div class="field-warn">${f.warnIfZero}</div>` : '';
+  const warnOver = (f.warnIfOver && v > f.warnIfOver.val) ? `<div class="field-warn">${f.warnIfOver.msg}</div>` : '';
+
+  return `
+    <div class="field">
+      <label>${f.label}${req}${tip}</label>
+      <div class="helper">${f.helper}</div>
+      <div class="input-row">
+        <input type="number" inputmode="decimal" step="any" class="${cls}" data-fid="${f.id}" value="${v}" ${f.min !== undefined ? `min="${f.min}"` : ''}>
+        ${suffix}
+      </div>
+      <div data-warn="${f.id}">${warnZero}${warnOver}</div>
+    </div>
+  `;
+}
+
+function bindField(f) {
+  if (f.type === 'select') {
+    const el = document.querySelector(`select[data-fid="${f.id}"]`);
+    el.addEventListener('change', e => {
+      let val = e.target.value;
+      if (!isNaN(parseFloat(val)) && (f.options || []).some(o => typeof o === 'object')) val = parseFloat(val);
+      state.inputs[f.id] = val;
+    });
+    return;
+  }
+
+  if (f.type === 'dynamic') {
+    document.querySelectorAll(`input[data-fid="${f.id}"]`).forEach(el => {
+      el.addEventListener('input', e => {
+        const idx = parseInt(e.target.dataset.idx);
+        state.inputs[f.id][idx] = parseFloat(e.target.value) || 0;
+      });
+    });
+    document.querySelectorAll(`button[data-remove-fid="${f.id}"]`).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.idx);
+        state.inputs[f.id].splice(idx, 1);
+        render();
+      });
+    });
+    const addBtn = document.querySelector(`button[data-add-fid="${f.id}"]`);
+    if (addBtn) addBtn.addEventListener('click', () => {
+      state.inputs[f.id].push(0);
+      render();
+    });
+    return;
+  }
+
+  if (f.type === 'dynamicPair') {
+    document.querySelectorAll(`[data-fid="${f.id}"]`).forEach(el => {
+      el.addEventListener('input', e => {
+        const idx = parseInt(e.target.dataset.idx);
+        const key = e.target.dataset.key;
+        const val = parseFloat(e.target.value) || 0;
+        if (!state.inputs[f.id][idx]) state.inputs[f.id][idx] = {amps:0, cycle:100};
+        state.inputs[f.id][idx][key] = val;
+      });
+      if (el.tagName === 'SELECT') {
+        el.addEventListener('change', e => {
+          const idx = parseInt(e.target.dataset.idx);
+          const key = e.target.dataset.key;
+          state.inputs[f.id][idx][key] = parseFloat(e.target.value);
+        });
+      }
+    });
+    document.querySelectorAll(`button[data-remove-fid="${f.id}"]`).forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.dataset.idx);
+        state.inputs[f.id].splice(idx, 1);
+        render();
+      });
+    });
+    const addBtn = document.querySelector(`button[data-add-fid="${f.id}"]`);
+    if (addBtn) addBtn.addEventListener('click', () => {
+      state.inputs[f.id].push({amps: 0, cycle: f.pairOptions[0]});
+      render();
+    });
+    return;
+  }
+
+  // number
+  const el = document.querySelector(`input[data-fid="${f.id}"]`);
+  el.addEventListener('input', e => {
+    state.inputs[f.id] = parseFloat(e.target.value) || 0;
+    // Update warnings inline
+    const warnHost = document.querySelector(`[data-warn="${f.id}"]`);
+    if (warnHost) {
+      let html = '';
+      if (state.inputs[f.id] === 0 && f.warnIfZero) html += `<div class="field-warn">${f.warnIfZero}</div>`;
+      if (f.warnIfOver && state.inputs[f.id] > f.warnIfOver.val) html += `<div class="field-warn">${f.warnIfOver.msg}</div>`;
+      warnHost.innerHTML = html;
+    }
+  });
+}
+
+/* ============================================================
+   RESULTS
+   ============================================================ */
+function renderResults() {
+  if (state.calc === 'residential') return renderResidentialResults();
+  if (state.calc === 'commercial') return renderCommercialResults();
+  if (state.calc === 'industrial') return renderIndustrialResults();
+}
+
+function renderResidentialResults() {
+  const r = state.results;
+  const breakerStr = r.winBreaker ? `${r.winBreaker} A` : 'Revisar (excede 2000 A)';
+  const methodLabel = r.recommended === 'optional' ? 'Método Opcional (NEC 220.82)' : 'Método Estándar (NEC 220 Part III)';
+
+  app.innerHTML = `
+    <div class="results-summary">
+      <div class="verdict">Resultado del cálculo</div>
+      <div class="headline">Su vivienda necesita un panel de servicio de ${breakerStr}</div>
+      <div class="subhead">Carga total calculada: <strong>${fmtVA(r.winVA)}</strong> · Corriente: <strong>${fmtA(r.winA)}</strong></div>
+    </div>
+
+    <div class="results-grid">
+      <div class="metric-card">
+        <div class="metric-label">Carga total (menor de ambos métodos)</div>
+        <div class="metric-value">${fmtVA(r.winVA)}</div>
+        <div class="metric-sub">${methodLabel}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Corriente de servicio</div>
+        <div class="metric-value">${fmtA(r.winA)}</div>
+        <div class="metric-sub">a ${r.voltage} V monofásico</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Servicio mínimo recomendado</div>
+        <div class="metric-value" style="color: var(--success)">${breakerStr}</div>
+        <div class="metric-sub">Panel principal</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Corriente del neutro</div>
+        <div class="metric-value">${fmtA(r.neutral.designA)}</div>
+        <div class="metric-sub">Diseño con reducción 220.61</div>
+      </div>
+    </div>
+
+    <div class="method-compare">
+      <h4>Comparación de métodos</h4>
+      <table>
+        <thead><tr><td></td><td>Estándar</td><td>Opcional</td></tr></thead>
+        <tbody>
+          <tr class="${r.recommended==='standard'?'winner':''}"><td>Carga (VA)</td><td>${fmtVA(r.standard.totalVA)}</td><td>${fmtVA(r.optional.totalVA)}</td></tr>
+          <tr><td>Corriente (A)</td><td>${fmtA(r.standard.current)}</td><td>${fmtA(r.optional.current)}</td></tr>
+          <tr><td>Servicio</td><td>${r.standard.breaker ? r.standard.breaker + ' A' : '—'}</td><td>${r.optional.breaker ? r.optional.breaker + ' A' : '—'}</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:13px; color:var(--gray-500); margin-top:8px; margin-bottom:0">El código permite usar el menor de los dos resultados.</p>
+    </div>
+
+    ${renderBreakdownResidential(r)}
+
+    <div class="actions-bar">
+      <button class="btn-primary" onclick="exportPDF()">Exportar PDF</button>
+      <button class="btn-secondary" onclick="window.print()" title="Alternativa: usar diálogo de impresión del navegador">Imprimir</button>
+      <button class="btn-secondary" id="back-btn">Editar datos</button>
+      <button class="btn-primary" id="restart-btn">Empezar de nuevo</button>
+    </div>
+  `;
+
+  bindResultActions();
+}
+
+function renderBreakdownResidential(r) {
+  const s = r.standard, o = r.optional, n = r.neutral;
+  return `
+    <div class="breakdown" id="bd-std">
+      <button class="breakdown-toggle">
+        <span>Ver cómo se calculó — Método Estándar</span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="breakdown-body">
+        <div class="breakdown-section">
+          <h4>Paso 1 — Iluminación y tomas generales</h4>
+          <table class="breakdown-table">
+            <tr><td>Iluminación general <span class="detail">(área × 33 VA/m²)</span></td><td>${fmtVA(s.lighting)}</td></tr>
+            <tr><td>Pequeños electrodomésticos <span class="detail">(circuitos × 1,500 VA)</span></td><td>${fmtVA(s.sa)}</td></tr>
+            <tr><td>Lavandería <span class="detail">(circuitos × 1,500 VA)</span></td><td>${fmtVA(s.laundry)}</td></tr>
+            <tr class="subtotal"><td>Subtotal bruto</td><td>${fmtVA(s.grossSub)}</td></tr>
+          </table>
+        </div>
+        <div class="breakdown-section">
+          <h4>Paso 2 — Factor de demanda (Tabla 220.42)</h4>
+          <table class="breakdown-table">
+            <tr><td>Primeros 3,000 VA al 100%</td><td>${fmtVA(s.dem1)}</td></tr>
+            <tr><td>3,001 a 120,000 VA al 35%</td><td>${fmtVA(s.dem2)}</td></tr>
+            <tr><td>Sobre 120,000 VA al 25%</td><td>${fmtVA(s.dem3)}</td></tr>
+            <tr class="subtotal"><td>Subtotal A (con demanda)</td><td>${fmtVA(s.subA)}</td></tr>
+          </table>
+        </div>
+        <div class="breakdown-section">
+          <h4>Paso 3 — Electrodomésticos fijos (220.53)</h4>
+          <table class="breakdown-table">
+            <tr><td>Calentador <span class="detail">(MAX 4,500 VA, placa)</span></td><td>${fmtVA(s.heater)}</td></tr>
+            <tr><td>Suma de equipos fijos</td><td>${fmtVA(s.fixedSum)}</td></tr>
+            <tr><td>Cantidad contada</td><td>${s.fixedCount} ${s.fixedCount >= 4 ? '→ aplicar 75%' : '→ aplicar 100%'}</td></tr>
+            <tr class="subtotal"><td>Demanda equipos fijos</td><td>${fmtVA(s.fixedDem)}</td></tr>
+          </table>
+        </div>
+        <div class="breakdown-section">
+          <h4>Paso 4 — Cargas mayores</h4>
+          <table class="breakdown-table">
+            <tr><td>Secadora <span class="detail">(MAX 5,000 W, placa)</span></td><td>${fmtVA(s.dryer)}</td></tr>
+            <tr><td>Cocina <span class="detail">(Tabla 220.55 Col. C)</span></td><td>${fmtVA(s.range)}</td></tr>
+            <tr><td>Climatización <span class="detail">(MAX A/C, calefacción)</span></td><td>${fmtVA(s.hvac)}</td></tr>
+            <tr><td>Motores permanentes</td><td>${fmtVA(s.motors)}</td></tr>
+          </table>
+        </div>
+        <table class="breakdown-table" style="margin-top:16px">
+          <tr class="total"><td>CARGA TOTAL — Método Estándar</td><td>${fmtVA(s.totalVA)}</td></tr>
+          <tr class="total"><td>Corriente de servicio (÷ ${r.voltage} V)</td><td>${fmtA(s.current)}</td></tr>
+          <tr class="total"><td>Servicio mínimo</td><td>${s.breaker ? s.breaker + ' A' : 'Revisar'}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="breakdown" id="bd-opt">
+      <button class="breakdown-toggle">
+        <span>Ver cómo se calculó — Método Opcional</span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="breakdown-body">
+        <div class="breakdown-section">
+          <h4>Suma de cargas (al 100% nameplate)</h4>
+          <table class="breakdown-table">
+            <tr><td>Iluminación</td><td>${fmtVA(o.lighting)}</td></tr>
+            <tr><td>Pequeños electrodomésticos</td><td>${fmtVA(o.sa)}</td></tr>
+            <tr><td>Lavandería</td><td>${fmtVA(o.laundry)}</td></tr>
+            <tr><td>Calentador (MAX 4,500)</td><td>${fmtVA(o.heater)}</td></tr>
+            <tr><td>Ducha eléctrica</td><td>${fmtVA(o.shower)}</td></tr>
+            <tr><td>Lavadora</td><td>${fmtVA(o.washer)}</td></tr>
+            <tr><td>Microondas fijo</td><td>${fmtVA(o.microwave)}</td></tr>
+            <tr><td>Otros electrodomésticos fijos</td><td>${fmtVA(o.otherFixed)}</td></tr>
+            <tr><td>Secadora</td><td>${fmtVA(o.dryer)}</td></tr>
+            <tr><td>Cocina</td><td>${fmtVA(o.range)}</td></tr>
+            <tr><td>Motores permanentes</td><td>${fmtVA(o.motors)}</td></tr>
+            <tr class="subtotal"><td>Total bruto (sin climatización)</td><td>${fmtVA(o.grossTotal)}</td></tr>
+          </table>
+        </div>
+        <div class="breakdown-section">
+          <h4>Aplicación 220.82(B)</h4>
+          <table class="breakdown-table">
+            <tr><td>Primeros 10,000 VA al 100%</td><td>${fmtVA(o.first10k)}</td></tr>
+            <tr><td>Resto al 40%</td><td>${fmtVA(o.rest40)}</td></tr>
+            <tr class="subtotal"><td>Subtotal</td><td>${fmtVA(o.subtotal)}</td></tr>
+            <tr><td>+ Climatización (220.82C — 100%)</td><td>${fmtVA(o.hvac)}</td></tr>
+          </table>
+        </div>
+        <table class="breakdown-table" style="margin-top:16px">
+          <tr class="total"><td>CARGA TOTAL — Método Opcional</td><td>${fmtVA(o.totalVA)}</td></tr>
+          <tr class="total"><td>Corriente de servicio (÷ ${r.voltage} V)</td><td>${fmtA(o.current)}</td></tr>
+          <tr class="total"><td>Servicio mínimo</td><td>${o.breaker ? o.breaker + ' A' : 'Revisar'}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="breakdown" id="bd-neu">
+      <button class="breakdown-toggle">
+        <span>Ver cómo se calculó — Conductor neutro</span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="breakdown-body">
+        <div class="info-banner">El neutro solo lleva las cargas a 120 V. Cargas a 240 V puros (calentador, ducha, A/C, calefacción) no contribuyen.</div>
+        <table class="breakdown-table">
+          <tr><td>Cargas 120V con demanda (Subtotal A)</td><td>${fmtVA(n.lighting120)}</td></tr>
+          <tr><td>Equipos fijos a 120V (lav + micro + otros)</td><td>${fmtVA(n.fixed120)}</td></tr>
+          <tr><td>Cocina al neutro (× 70%)</td><td>${fmtVA(n.range70)}</td></tr>
+          <tr><td>Secadora al neutro (× 70%)</td><td>${fmtVA(n.dryer70)}</td></tr>
+          <tr class="subtotal"><td>Total carga al neutro</td><td>${fmtVA(n.totalVA)}</td></tr>
+          <tr><td>Corriente neutro base</td><td>${fmtA(n.baseA)}</td></tr>
+          <tr class="total"><td>CORRIENTE DE DISEÑO DEL NEUTRO</td><td>${fmtA(n.designA)}</td></tr>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderCommercialResults() {
+  const r = state.results;
+  const s = r.standard, n = r.neutral, alt = r.alt;
+  const winBreaker = r.winBreaker ? `${r.winBreaker} A` : 'Revisar';
+  const methodLabel = r.recommended === 'alt220.88' ? 'Método 220.88 (restaurantes)' : 'Método Estándar (NEC 220 Part III)';
+
+  app.innerHTML = `
+    <div class="results-summary">
+      <div class="verdict">Resultado del cálculo</div>
+      <div class="headline">Este local necesita un servicio de ${winBreaker}</div>
+      <div class="subhead">Carga total calculada: <strong>${fmtVA(r.winVA)}</strong> · Corriente: <strong>${fmtA(r.winA)}</strong></div>
+    </div>
+
+    <div class="results-grid">
+      <div class="metric-card">
+        <div class="metric-label">Carga total con factores de demanda</div>
+        <div class="metric-value">${fmtVA(r.winVA)}</div>
+        <div class="metric-sub">${methodLabel}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Corriente de servicio</div>
+        <div class="metric-value">${fmtA(r.winA)}</div>
+        <div class="metric-sub">a ${r.voltage} V efectivos</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Servicio mínimo recomendado</div>
+        <div class="metric-value" style="color: var(--success)">${winBreaker}</div>
+        <div class="metric-sub">Panel principal</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Corriente del neutro</div>
+        <div class="metric-value">${fmtA(n.designA)}</div>
+        <div class="metric-sub">Diseño con reducción 220.61</div>
+      </div>
+    </div>
+
+    ${alt ? `
+      <div class="method-compare">
+        <h4>Comparación: Estándar vs. 220.88</h4>
+        <table>
+          <thead><tr><td></td><td>Estándar</td><td>220.88</td></tr></thead>
+          <tbody>
+            <tr class="${r.recommended==='standard'?'winner':''}"><td>Carga (VA)</td><td>${fmtVA(s.totalVA)}</td><td>${fmtVA(alt.altLoad)}</td></tr>
+            <tr><td>Corriente (A)</td><td>${fmtA(s.current)}</td><td>${fmtA(alt.current)}</td></tr>
+            <tr><td>Servicio</td><td>${s.breaker ? s.breaker + ' A' : '—'}</td><td>${alt.breaker ? alt.breaker + ' A' : '—'}</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13px; color:var(--gray-500); margin-top:8px; margin-bottom:0">220.88 aplica solo a restaurantes nuevos.</p>
+      </div>
+    ` : ''}
+
+    <div class="breakdown" id="bd-std">
+      <button class="breakdown-toggle">
+        <span>Ver cómo se calculó — Método Estándar (8 pasos)</span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="breakdown-body">
+        <div class="breakdown-section">
+          <h4>Paso 1 — Iluminación (220.12)</h4>
+          <table class="breakdown-table">
+            <tr><td>Densidad de iluminación</td><td>${s.vaM2} VA/m²</td></tr>
+            <tr><td>Iluminación bruta <span class="detail">(área × VA/m²)</span></td><td>${fmtVA(s.lightGross)}</td></tr>
+            <tr><td>Factor de demanda <span class="detail">(${s.lightDemLabel})</span></td><td></td></tr>
+            <tr class="subtotal"><td>Iluminación con demanda</td><td>${fmtVA(s.lightDem)}</td></tr>
+          </table>
+        </div>
+        <div class="breakdown-section">
+          <h4>Paso 2 — Tomacorrientes (220.44)</h4>
+          <table class="breakdown-table">
+            <tr><td>Tomas bruto <span class="detail">(N° × 180 VA)</span></td><td>${fmtVA(s.recGross)}</td></tr>
+            <tr><td>Primeros 10,000 VA al 100% + resto al 50%</td><td></td></tr>
+            <tr class="subtotal"><td>Tomas con demanda</td><td>${fmtVA(s.recDem)}</td></tr>
+          </table>
+        </div>
+        <div class="breakdown-section">
+          <h4>Pasos 3-7 — Otras cargas</h4>
+          <table class="breakdown-table">
+            <tr><td>Rótulos (1,200 VA c/u)</td><td>${fmtVA(s.signs)}</td></tr>
+            <tr><td>Equipos fijos no-cocina <span class="detail">(${s.fixedFactor === 0.75 ? '75% por ≥4' : '100%'})</span></td><td>${fmtVA(s.fixedEq)}</td></tr>
+            <tr><td>Calentador comercial (MAX 4,500)</td><td>${fmtVA(s.heater)}</td></tr>
+            <tr><td>Cocina comercial <span class="detail">(factor ${(s.kitchenFactor*100).toFixed(0)}%)</span></td><td>${fmtVA(s.kitchen)}</td></tr>
+            <tr><td>Motores <span class="detail">(125% mayor + Σ resto)</span></td><td>${fmtVA(s.motors)}</td></tr>
+            <tr><td>Climatización <span class="detail">(MAX A/C, calefacción)</span></td><td>${fmtVA(s.hvac)}</td></tr>
+          </table>
+        </div>
+        <table class="breakdown-table" style="margin-top:16px">
+          <tr class="total"><td>CARGA TOTAL</td><td>${fmtVA(s.totalVA)}</td></tr>
+          <tr class="total"><td>Corriente de servicio (÷ ${r.voltage} V)</td><td>${fmtA(s.current)}</td></tr>
+          <tr class="total"><td>Servicio mínimo</td><td>${s.breaker ? s.breaker + ' A' : 'Revisar'}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    ${alt ? `
+      <div class="breakdown" id="bd-alt">
+        <button class="breakdown-toggle">
+          <span>Ver cómo se calculó — Método 220.88 (restaurantes)</span>
+          <span class="chev">▼</span>
+        </button>
+        <div class="breakdown-body">
+          <table class="breakdown-table">
+            <tr><td>Carga bruta total (todos los nameplate)</td><td>${fmtVA(alt.grossAll)}</td></tr>
+            <tr><td>Factor Tabla 220.88 <span class="detail">(${alt.factor === 0.8 ? '0.80 ≤ 200 kVA' : '0.70 > 200 kVA'})</span></td><td>× ${alt.factor}</td></tr>
+            <tr class="subtotal"><td>Carga aplicada 220.88</td><td>${fmtVA(alt.grossAll * alt.factor)}</td></tr>
+            <tr><td>Mínimo no menor que climatización</td><td>${fmtVA(alt.altLoad)}</td></tr>
+          </table>
+          <table class="breakdown-table" style="margin-top:16px">
+            <tr class="total"><td>CARGA TOTAL — 220.88</td><td>${fmtVA(alt.altLoad)}</td></tr>
+            <tr class="total"><td>Corriente</td><td>${fmtA(alt.current)}</td></tr>
+            <tr class="total"><td>Servicio mínimo</td><td>${alt.breaker ? alt.breaker + ' A' : 'Revisar'}</td></tr>
+          </table>
+        </div>
+      </div>
+    ` : ''}
+
+    <div class="breakdown" id="bd-neu">
+      <button class="breakdown-toggle">
+        <span>Ver cómo se calculó — Conductor neutro</span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="breakdown-body">
+        <table class="breakdown-table">
+          <tr><td>Iluminación con demanda</td><td>${fmtVA(n.light)}</td></tr>
+          <tr><td>Tomacorrientes con demanda</td><td>${fmtVA(n.rec)}</td></tr>
+          <tr><td>Rótulos</td><td>${fmtVA(n.signs)}</td></tr>
+          <tr><td>Cocina al neutro (× 70%)</td><td>${fmtVA(n.kitchen70)}</td></tr>
+          <tr class="subtotal"><td>Total carga al neutro</td><td>${fmtVA(n.totalVA)}</td></tr>
+          <tr><td>Corriente neutro base (÷ ${r.voltage} V)</td><td>${fmtA(n.baseA)}</td></tr>
+          <tr class="total"><td>CORRIENTE DE DISEÑO DEL NEUTRO</td><td>${fmtA(n.designA)}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="actions-bar">
+      <button class="btn-primary" onclick="exportPDF()">Exportar PDF</button>
+      <button class="btn-secondary" onclick="window.print()" title="Alternativa: usar diálogo de impresión del navegador">Imprimir</button>
+      <button class="btn-secondary" id="back-btn">Editar datos</button>
+      <button class="btn-primary" id="restart-btn">Empezar de nuevo</button>
+    </div>
+  `;
+
+  bindResultActions();
+}
+
+function renderIndustrialResults() {
+  const r = state.results;
+  const breakerStr = r.breaker ? `${r.breaker} A` : 'Revisar (excede 2000 A)';
+
+  app.innerHTML = `
+    <div class="results-summary">
+      <div class="verdict">Resultado del cálculo</div>
+      <div class="headline">Esta planta necesita un servicio de ${breakerStr}</div>
+      <div class="subhead">Corriente total: <strong>${fmtA(r.totalA)}</strong> · Potencia: <strong>${r.totalKVA.toFixed(1)} kVA</strong></div>
+    </div>
+
+    <div class="results-grid">
+      <div class="metric-card">
+        <div class="metric-label">Corriente total del alimentador</div>
+        <div class="metric-value">${fmtA(r.totalA)}</div>
+        <div class="metric-sub">a ${r.voltage} V ${r.sysFactor > 1 ? 'trifásico' : 'monofásico'}</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Potencia aparente</div>
+        <div class="metric-value">${r.totalKVA.toFixed(1)} kVA</div>
+        <div class="metric-sub">Total instalado</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Servicio mínimo recomendado</div>
+        <div class="metric-value" style="color: var(--success)">${breakerStr}</div>
+        <div class="metric-sub">Panel principal</div>
+      </div>
+    </div>
+
+    <div class="breakdown" id="bd-sum">
+      <button class="breakdown-toggle">
+        <span>Ver cómo se calculó — Resumen del alimentador</span>
+        <span class="chev">▼</span>
+      </button>
+      <div class="breakdown-body">
+        <table class="breakdown-table">
+          <tr><td>Motores (430.24)</td><td>${fmtA(r.motors.total)}</td></tr>
+          <tr><td>A/C y refrigeración (440.33)</td><td>${fmtA(r.ac.total)}</td></tr>
+          <tr><td>Soldadores (630.11B / 630.31B)</td><td>${fmtA(r.welders.total)}</td></tr>
+          <tr><td>Maquinaria (670.4A)</td><td>${fmtA(r.machinery.total)}</td></tr>
+          <tr><td>Transformadores + capacitores (450/460)</td><td>${fmtA(r.transformers.total)}</td></tr>
+          <tr><td>Iluminación + tomas + calefacción (220/424)</td><td>${fmtA(r.lighting.lightSubA)}</td></tr>
+          <tr class="total"><td>CORRIENTE TOTAL DEL ALIMENTADOR</td><td>${fmtA(r.totalA)}</td></tr>
+          <tr class="total"><td>Potencia aparente</td><td>${r.totalKVA.toFixed(1)} kVA</td></tr>
+          <tr class="total"><td>Servicio mínimo</td><td>${breakerStr}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="breakdown" id="bd-mot">
+      <button class="breakdown-toggle"><span>Detalle — Motores</span><span class="chev">▼</span></button>
+      <div class="breakdown-body">
+        <table class="breakdown-table">
+          ${r.motors.values.map((v,i) => `<tr><td>Motor ${i+1} (FLC)</td><td>${fmtA(v)}</td></tr>`).join('')}
+          <tr><td>Mayor motor × 125%</td><td>${fmtA(r.motors.max * 1.25)}</td></tr>
+          <tr><td>Demás motores × 100%</td><td>${fmtA(r.motors.values.reduce((s,m)=>s+m,0) - r.motors.max)}</td></tr>
+          <tr class="total"><td>Subtotal motores</td><td>${fmtA(r.motors.total)}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    ${r.ac.values.length ? `
+    <div class="breakdown" id="bd-ac">
+      <button class="breakdown-toggle"><span>Detalle — A/C y refrigeración</span><span class="chev">▼</span></button>
+      <div class="breakdown-body">
+        <table class="breakdown-table">
+          ${r.ac.values.map((v,i) => `<tr><td>Unidad ${i+1}</td><td>${fmtA(v)}</td></tr>`).join('')}
+          <tr><td>Mayor × 125%</td><td>${fmtA(r.ac.max * 1.25)}</td></tr>
+          <tr class="total"><td>Subtotal A/C</td><td>${fmtA(r.ac.total)}</td></tr>
+        </table>
+      </div>
+    </div>` : ''}
+
+    ${(r.welders.arcRamp.length || r.welders.resRamp.length) ? `
+    <div class="breakdown" id="bd-weld">
+      <button class="breakdown-toggle"><span>Detalle — Soldadores</span><span class="chev">▼</span></button>
+      <div class="breakdown-body">
+        ${r.welders.arcRamp.length ? `
+          <h4 style="margin-top:0">Arco (ordenados de mayor a menor, ya con factor de ciclo)</h4>
+          <table class="breakdown-table">
+            ${r.welders.arcRamp.map((v,i) => {
+              const labels = ['100% (mayor)','100% (2°)','85% (3°)','70% (4°)'];
+              return `<tr><td>Arco ${i+1} ${labels[i] || '60% (resto)'}</td><td>${fmtA(v)}</td></tr>`;
+            }).join('')}
+            <tr class="subtotal"><td>Subtotal arco</td><td>${fmtA(r.welders.arcTotal)}</td></tr>
+          </table>
+        ` : ''}
+        ${r.welders.resRamp.length ? `
+          <h4>Resistencia</h4>
+          <table class="breakdown-table">
+            ${r.welders.resRamp.map((v,i) => `<tr><td>Resistencia ${i+1}</td><td>${fmtA(v)}</td></tr>`).join('')}
+            <tr><td>100% mayor + 60% resto</td><td></td></tr>
+            <tr class="subtotal"><td>Subtotal resistencia</td><td>${fmtA(r.welders.resTotal)}</td></tr>
+          </table>
+        ` : ''}
+        <table class="breakdown-table" style="margin-top:12px">
+          <tr class="total"><td>Total soldadores</td><td>${fmtA(r.welders.total)}</td></tr>
+        </table>
+      </div>
+    </div>` : ''}
+
+    ${r.machinery.values.length ? `
+    <div class="breakdown" id="bd-mach">
+      <button class="breakdown-toggle"><span>Detalle — Maquinaria</span><span class="chev">▼</span></button>
+      <div class="breakdown-body">
+        <table class="breakdown-table">
+          ${r.machinery.values.map((v,i) => `<tr><td>Máquina ${i+1}</td><td>${fmtA(v)}</td></tr>`).join('')}
+          <tr><td>Mayor × 125%</td><td>${fmtA(r.machinery.max * 1.25)}</td></tr>
+          <tr class="total"><td>Subtotal maquinaria</td><td>${fmtA(r.machinery.total)}</td></tr>
+        </table>
+      </div>
+    </div>` : ''}
+
+    <div class="breakdown" id="bd-light">
+      <button class="breakdown-toggle"><span>Detalle — Iluminación, tomas y calefacción</span><span class="chev">▼</span></button>
+      <div class="breakdown-body">
+        <table class="breakdown-table">
+          <tr><td>Iluminación general</td><td>${fmtVA(r.lighting.lighting)}</td></tr>
+          <tr><td>Tomas bruto</td><td>${fmtVA(r.lighting.recGross)}</td></tr>
+          <tr><td>Tomas con demanda (10k @ 100% + resto @ 50%)</td><td>${fmtVA(r.lighting.recDem)}</td></tr>
+          <tr><td>Calefacción</td><td>${fmtVA(r.lighting.heatingVA)}</td></tr>
+          <tr><td>A/C equivalente VA</td><td>${fmtVA(r.lighting.acVA)}</td></tr>
+          <tr class="subtotal"><td>Subtotal VA (220.60 no-coincidente)</td><td>${fmtVA(r.lighting.lightSubVA)}</td></tr>
+          <tr class="total"><td>Corriente equivalente</td><td>${fmtA(r.lighting.lightSubA)}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="actions-bar">
+      <button class="btn-primary" onclick="exportPDF()">Exportar PDF</button>
+      <button class="btn-secondary" onclick="window.print()" title="Alternativa: usar diálogo de impresión del navegador">Imprimir</button>
+      <button class="btn-secondary" id="back-btn">Editar datos</button>
+      <button class="btn-primary" id="restart-btn">Empezar de nuevo</button>
+    </div>
+  `;
+
+  bindResultActions();
+}
+
+function bindResultActions() {
+  document.querySelectorAll('.breakdown-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('.breakdown').classList.toggle('open');
+    });
+  });
+  const back = document.getElementById('back-btn');
+  if (back) back.addEventListener('click', prevStep);
+  const restart = document.getElementById('restart-btn');
+  if (restart) restart.addEventListener('click', goLanding);
+}
+
+// Initial render
+render();
+</script>
+
+<footer style="margin-top:48px; padding:16px 24px; text-align:center; font-size:12px; color:var(--gray-500); border-top:1px solid var(--gray-200);">
+  Desarrollado por <a href="https://fabricioaraya.com" target="_blank" rel="noopener" style="color:var(--gray-500); text-decoration:underline;">Fabricio Araya</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:contacto@fabricioaraya.com" style="color:var(--gray-500); text-decoration:underline;">contacto@fabricioaraya.com</a>
+</footer>
+</body>
+</html>
